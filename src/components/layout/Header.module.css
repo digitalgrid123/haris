@@ -1,0 +1,194 @@
+.header {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  padding-inline: calc(var(--spacing) * 4);
+  pointer-events: none;
+  transition: opacity 240ms ease-out, transform 240ms ease-out, visibility 240ms;
+}
+
+.header[data-visible="false"] {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(1rem);
+}
+
+.navigation {
+  --nav-duration: 380ms;
+  --nav-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  padding: var(--spacing) calc(var(--spacing) * 2);
+  border: 1px solid var(--navigation-border);
+  border-radius: 2.5rem;
+  background: var(--navigation-surface);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  pointer-events: auto;
+}
+
+.list {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  min-inline-size: 0;
+  flex: 0 0 auto;
+}
+
+.item {
+  display: inline-flex;
+  inline-size: 100%;
+  min-block-size: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing);
+  padding: var(--spacing) calc(var(--spacing) * 4);
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--navigation-foreground);
+  font: inherit;
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.03125rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 200ms ease-out, gap var(--nav-duration) var(--nav-ease), padding var(--nav-duration) var(--nav-ease);
+}
+
+.label {
+  display: grid;
+  grid-template-columns: 1fr;
+  opacity: 0.5;
+  transition: grid-template-columns var(--nav-duration) var(--nav-ease), opacity calc(var(--nav-duration) * 0.6) ease-out;
+}
+
+.label > span {
+  min-inline-size: 0;
+  overflow: hidden;
+}
+
+.item:disabled {
+  cursor: default;
+}
+
+.active .label {
+  opacity: 1;
+}
+
+.active::before {
+  content: "";
+  inline-size: 0.375rem;
+  block-size: 0.375rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--navigation-indicator);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .active:hover {
+    transform: scale(1.08);
+  }
+}
+
+.icon {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.list .contactItem {
+  display: grid;
+  grid-template-columns: 1fr;
+  overflow: hidden;
+  transition: grid-template-columns var(--nav-duration) var(--nav-ease), opacity calc(var(--nav-duration) * 0.6) ease-out, margin-inline-start var(--nav-duration) var(--nav-ease);
+}
+
+.contactClip {
+  min-inline-size: 0;
+  overflow: hidden;
+}
+
+.contact {
+  padding-inline: calc(var(--spacing) * 5);
+  border: 1px solid var(--secondary);
+  background: linear-gradient(var(--secondary), var(--foreground));
+  color: var(--surface);
+  font-size: var(--text-small);
+  letter-spacing: normal;
+}
+
+.navigation[data-compact="true"]:not(:hover):not(:focus-within) .item:not(.contact) {
+  gap: 0;
+  padding-inline: calc(var(--spacing) * 2.5);
+}
+
+.navigation[data-compact="true"]:not(:hover):not(:focus-within) .label {
+  grid-template-columns: 0fr;
+  opacity: 0;
+}
+
+.navigation[data-compact="true"]:not(:hover):not(:focus-within) .contactItem {
+  grid-template-columns: 0fr;
+  margin-inline-start: calc(var(--spacing) * -3);
+  opacity: 0;
+}
+
+@media (max-width: 40rem) {
+  .navigation {
+    inline-size: 100%;
+    padding-inline: var(--spacing);
+  }
+
+  .list {
+    gap: var(--spacing);
+  }
+
+  .list li {
+    flex: 1;
+  }
+
+  .item,
+  .navigation[data-compact="true"]:not(:hover):not(:focus-within) .item:not(.contact) {
+    position: relative;
+    min-block-size: 3.5rem;
+    flex-direction: column;
+    padding-inline: 0;
+    font-size: var(--text-caption);
+  }
+
+  .label {
+    grid-template-rows: 1fr;
+    transition: grid-template-rows var(--nav-duration) var(--nav-ease), opacity calc(var(--nav-duration) * 0.6) ease-out;
+  }
+
+  .label > span {
+    min-block-size: 0;
+  }
+
+  .navigation[data-compact="true"]:not(:hover):not(:focus-within) .label {
+    grid-template-columns: 1fr;
+    grid-template-rows: 0fr;
+  }
+
+  .active::before {
+    position: absolute;
+    inset-block-start: var(--spacing);
+    inset-inline-start: calc(50% - 1.25rem);
+  }
+
+  .list .contactItem {
+    display: none;
+  }
+}
+

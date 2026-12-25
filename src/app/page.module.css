@@ -1,0 +1,15 @@
+.shell {
+  min-block-size: 100dvh;
+  border-inline: 1px solid var(--border);
+}
+
+.main {
+  padding-block-start: clamp(2rem, 4vw, 3rem);
+}
+
+.frame {
+  position: relative;
+  border-block-start: 1px solid var(--border);
+  padding: calc(var(--spacing) * 4) calc(var(--spacing) * 3);
+}
+

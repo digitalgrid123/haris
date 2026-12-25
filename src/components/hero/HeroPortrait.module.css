@@ -1,0 +1,11 @@
+.figure { display: flex; inline-size: min(100%, 18rem); flex-direction: column; justify-self: center; }
+.portrait { --pointer-x: 50%; --pointer-y: 40%; --reveal-radius: clamp(7.5rem, 16vw, 9.375rem); --reveal-opacity: 0; position: relative; display: block; inline-size: 100%; aspect-ratio: 1; padding: 0; border: 0; border-radius: var(--portrait-radius, 0); overflow: hidden; background: transparent; cursor: pointer; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
+.image { display: block; inline-size: 100%; block-size: 100%; object-fit: contain; }
+.placeholder { display: flex; aspect-ratio: 1; inline-size: 100%; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border: 1px dashed var(--border); border-radius: 50%; background: var(--surface-sunken); color: var(--secondary); }
+.placeholder > span { font-size: 56px; color: var(--accent); }
+.placeholder > small { font-size: 11px; }
+.photo { position: absolute; inset: 0; opacity: var(--reveal-opacity); pointer-events: none; transition: opacity 320ms ease-out; }
+@supports (mask-image: radial-gradient(circle, black, transparent)) { .photo { mask-image: radial-gradient(circle var(--reveal-radius) at var(--pointer-x) var(--pointer-y), black calc(100% - 2.5rem), transparent 100%); } }
+.portrait[data-hovered="true"] .photo, .portrait[data-revealed="true"] .photo { --reveal-opacity: 1; }
+.portrait[data-revealed="true"] .photo { mask-image: none; }
+@media (prefers-reduced-motion: reduce) { .photo { mask-image: none; transition: none; } }

@@ -1,0 +1,71 @@
+{
+  "enabled": true,
+  "id": "heylie",
+  "kind": "store",
+  "name": "Heylie",
+  "logo": "assets/logo.png",
+  "liveUrl": "https://heylie.shop/he",
+  "codeUrl": "https://github.com/digitalgrid123/Heylie",
+  "category": "E-commerce",
+  "group": "Shopify & E-commerce",
+  "title": "A Hebrew-first fashion store for modest, maternity and plus-size clothing",
+  "description": "Heylie sells modest women's fashion to shoppers in Israel. The brief was a storefront that feels native in Hebrew, makes a large and varied catalogue easy to browse on a phone, and can grow its range quickly – which is why products are curated and generated through an AI-assisted pipeline instead of being imported one by one.",
+  "tags": [
+    "E-commerce",
+    "Fashion",
+    "RTL / Hebrew",
+    "Next.js",
+    "TypeScript",
+    "Redux",
+    "Tailwind CSS"
+  ],
+  "disciplines": "E-commerce development · Internationalization · Catalogue architecture",
+  "detail": "Who it is for\nWomen shopping for modest clothing, with dedicated ranges for maternity and plus sizes that are usually an afterthought in mainstream stores.\n\nShopping experience\n• Right-to-left layout throughout, with a language switcher for non-Hebrew visitors.\n• Mega-menu built around how customers shop: dresses, maternity, plus size, denim, skirts and leggings, tops, outerwear and occasion wear.\n• Seasonal hero carousels per collection, plus a \"What's new\" grid on the home page.\n• Product pages with image galleries, prices in shekels (₪) and category breadcrumbs.\n• Search, wishlist (\"liked\" items) and customer login.\n\nCatalogue\nProduct data is produced by an AI-assisted pipeline, giving consistent titles and descriptions across hundreds of items and letting the range expand without manual data entry.\n\nTechnical notes\nNext.js with TypeScript, Redux for cart, wishlist and UI state, Tailwind CSS for the RTL-aware design system, and Google Analytics 4 for traffic and conversion tracking.",
+  "images": [
+    {
+      "capture": "https://heylie.shop/he",
+      "name": "storefront",
+      "alt": "Heylie storefront home with the maternity collection carousel",
+      "caption": "Storefront – collection carousel and category navigation"
+    },
+    {
+      "capture": "https://heylie.shop/he",
+      "name": "whats-new",
+      "text": "What's new",
+      "offset": 120,
+      "alt": "Heylie What's new product grid",
+      "caption": "What's new – a dense, scannable product grid"
+    },
+    {
+      "capture": "https://heylie.shop/he/products/Maternity%20Dresses/107672432",
+      "name": "product",
+      "alt": "Heylie product detail page for a maternity dress",
+      "caption": "Product page – gallery, price in ₪ and breadcrumbs"
+    },
+    {
+      "capture": "https://heylie.shop/he/about",
+      "name": "about",
+      "alt": "Heylie about page in Hebrew",
+      "caption": "About – brand story in a right-to-left layout"
+    }
+  ],
+  "seo": {
+    "title": "Heylie – Hebrew-first Fashion E-commerce",
+    "description": "Case study: Heylie, a right-to-left Next.js and Redux store for modest, maternity and plus-size fashion with an AI-assisted catalogue.",
+    "keywords": [
+      "Heylie",
+      "e-commerce",
+      "RTL",
+      "Hebrew",
+      "Next.js",
+      "Redux",
+      "fashion store"
+    ],
+    "socialTitle": "",
+    "socialDescription": "",
+    "image": "",
+    "imageAlt": "",
+    "index": true,
+    "follow": true
+  }
+}

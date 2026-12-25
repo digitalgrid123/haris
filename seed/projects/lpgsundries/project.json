@@ -1,0 +1,68 @@
+{
+  "enabled": true,
+  "id": "lpgsundries",
+  "kind": "store",
+  "name": "LPG Sundries",
+  "logo": "assets/logo.png",
+  "liveUrl": "https://lpgsundries.com/",
+  "codeUrl": "",
+  "category": "Shopify Store · Apparel",
+  "group": "Shopify & E-commerce",
+  "title": "A Shopify storefront for made-to-order hoodies built around a bundle offer",
+  "description": "LPG Sundries sells made-to-order hoodies, joggers and blankets under the line \"Luck is made. Not found.\" The store runs on Shopify's Horizon theme, customised into a brand theme with a hero carousel. Merchandising is built around one offer: pair any hoodie with The Base jogger and get 10% off both.",
+  "tags": [
+    "Shopify",
+    "Liquid",
+    "Horizon Theme",
+    "E-commerce",
+    "Apparel",
+    "Bundles"
+  ],
+  "disciplines": "Shopify theme customisation · E-commerce UX · Merchandising",
+  "detail": "Brand and audience\nEveryday streetwear for \"the ones who show up\", sold to US customers. The copper clover mark and the \"Heart, Grit, Determination, Courage\" values carry through every section.\n\nStore structure\n• Hero carousel for the core hoodies: The Southpaw, The Sherpa and The Baller.\n• \"Pick your weight\" – the same hoodie in 8.5 oz, 10 oz and 12.5 oz fleece, priced $66, $80 and $140, so shoppers can compare at a glance.\n• \"The Set\" collection – a build-your-set flow: pick a hoodie, a jogger colour and one size for both.\n• Gift cards from $25 sent by email, plus a blanket for gifting.\n• Brand story section, value pillars and a \"Join The List\" email capture for limited drops.\n\nConversion details\n• Announcement bar for the set discount and free US shipping on orders of $100+.\n• Predictive search and a slide-out cart.\n• Help centre links for order tracking, shipping and returns.\n\nPlatform\nShopify with a customised Horizon theme (\"LPG Focus – Hero Carousel\"), with Liquid sections and theme blocks the client can rearrange in the theme editor.",
+  "images": [
+    {
+      "capture": "https://lpgsundries.com/",
+      "name": "home",
+      "alt": "LPG Sundries hero carousel featuring The Southpaw hoodie",
+      "caption": "Home – hero carousel for the core hoodies"
+    },
+    {
+      "capture": "https://lpgsundries.com/",
+      "name": "weights",
+      "text": "Pick your weight",
+      "offset": 140,
+      "alt": "LPG Sundries Pick your weight comparison of three hoodie weights",
+      "caption": "Pick your weight – three fleece weights compared side by side"
+    },
+    {
+      "capture": "https://lpgsundries.com/products/the-baller",
+      "name": "product",
+      "alt": "LPG Sundries product page for The Baller heavyweight hoodie",
+      "caption": "Product page – The Baller, 12.5 oz heavyweight hoodie"
+    },
+    {
+      "capture": "https://lpgsundries.com/collections/the-set",
+      "name": "the-set",
+      "alt": "LPG Sundries The Set collection for hoodie and jogger bundles",
+      "caption": "The Set – hoodie and jogger bundle collection"
+    }
+  ],
+  "seo": {
+    "title": "LPG Sundries – Shopify Apparel Store",
+    "description": "Case study: LPG Sundries, a Shopify Horizon store for made-to-order hoodies with weight comparison, a build-your-set bundle and gift cards.",
+    "keywords": [
+      "LPG Sundries",
+      "Shopify",
+      "Shopify Horizon theme",
+      "apparel store",
+      "Liquid"
+    ],
+    "socialTitle": "",
+    "socialDescription": "",
+    "image": "",
+    "imageAlt": "",
+    "index": true,
+    "follow": true
+  }
+}

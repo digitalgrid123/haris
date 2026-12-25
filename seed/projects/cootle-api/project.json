@@ -1,0 +1,79 @@
+{
+  "enabled": true,
+  "id": "cootle-api",
+  "kind": "dashboard",
+  "name": "Cootle API",
+  "logo": "assets/logo.png",
+  "liveUrl": "https://cootle-backend.onrender.com/portal/swagger/",
+  "codeUrl": "https://github.com/digitalgrid123/cootle-backend",
+  "category": "Backend · REST API",
+  "group": "Backend",
+  "title": "A multi-tenant Django REST API with real-time invitations and analytics endpoints",
+  "description": "The backend behind Cootle: a Django 5 and Django REST Framework service with 70+ documented endpoints. It covers authentication, multi-company workspaces, team roles, design-effort mapping, project tracking and the analytics that power the Insights dashboard. It is deployed on Render with PostgreSQL, Cloudinary media storage and WebSocket notifications.",
+  "tags": [
+    "Django 5",
+    "Django REST Framework",
+    "PostgreSQL",
+    "JWT",
+    "Django Channels",
+    "Swagger / OpenAPI",
+    "Render"
+  ],
+  "disciplines": "Backend development · API design · Data modelling",
+  "detail": "Domain model\nUser, Company, Membership, Invitation, Notification, Category, DesignEffort, Mapping, Project, Purpose, ProjectEffort and ProjectEffortLink. Every query is scoped to the user's current company, so multiple organisations can share one deployment safely.\n\nAPI surface (70+ endpoints)\n• Auth – registration with email verification, passwordless login codes, JWT access and refresh tokens (SimpleJWT), logout, profile update and permanent account deletion.\n• Teams – create and switch companies, invite, accept or reject members, promote members to admin and remove them.\n• Design operations – categories, design efforts and mappings, with archive and unarchive, plus default mappings loaded from a seed file.\n• Projects – purposes, project efforts and links, and value-status review.\n• Insights – value ratio, objective ratio, effort-by-category counts, latest objectives and values, and efforts-over-time graph data.\n\nReal-time and email\nDjango Channels on Daphne (ASGI) pushes invitation events over WebSockets. Transactional emails (verification codes, login codes, invitations) are branded HTML templates sent through the Brevo HTTPS API, so requests never hang on SMTP.\n\nOperations\nDeployed on Render with a build script that installs dependencies, collects static files with WhiteNoise and runs migrations, plus a /healthz endpoint for health checks. PostgreSQL is connected through dj-database-url with SSL. Media is stored on Cloudinary, and interactive API documentation is generated with drf-yasg (Swagger/OpenAPI).",
+  "images": [
+    {
+      "capture": "https://cootle-backend.onrender.com/portal/swagger/",
+      "name": "swagger",
+      "alt": "Cootle API Swagger documentation overview",
+      "caption": "Swagger / OpenAPI – interactive documentation for every endpoint",
+      "waitMs": 20000
+    },
+    {
+      "capture": "https://cootle-backend.onrender.com/portal/swagger/",
+      "name": "insights-endpoints",
+      "text": "insights",
+      "offset": 40,
+      "alt": "Cootle API insights endpoints in Swagger",
+      "caption": "Insights endpoints – the analytics behind the dashboard",
+      "waitMs": 20000
+    },
+    {
+      "capture": "https://cootle-backend.onrender.com/portal/swagger/",
+      "name": "project-endpoints",
+      "text": "project-effort",
+      "offset": 40,
+      "alt": "Cootle API project effort endpoints in Swagger",
+      "caption": "Project and effort endpoints – CRUD plus value-status review",
+      "waitMs": 20000
+    },
+    {
+      "capture": "https://cootle-backend.onrender.com/portal/swagger/",
+      "name": "auth-endpoints",
+      "text": "token",
+      "offset": 40,
+      "alt": "Cootle API JWT token endpoints in Swagger",
+      "caption": "Auth – JWT access and refresh tokens",
+      "waitMs": 20000
+    }
+  ],
+  "seo": {
+    "title": "Cootle API – Django REST Backend",
+    "description": "Case study: the Cootle API, a multi-tenant Django REST Framework backend with JWT auth, WebSocket invitations, analytics endpoints and Swagger docs.",
+    "keywords": [
+      "Django",
+      "Django REST Framework",
+      "REST API",
+      "JWT",
+      "Django Channels",
+      "PostgreSQL",
+      "backend"
+    ],
+    "socialTitle": "",
+    "socialDescription": "",
+    "image": "",
+    "imageAlt": "",
+    "index": true,
+    "follow": true
+  }
+}

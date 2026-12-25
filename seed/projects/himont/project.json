@@ -1,0 +1,69 @@
+{
+  "enabled": true,
+  "id": "himont",
+  "kind": "website",
+  "name": "Himont",
+  "logo": "assets/logo.png",
+  "liveUrl": "https://himont.com/",
+  "codeUrl": "https://github.com/digitalgrid123/Himont",
+  "category": "Business Website · Healthcare",
+  "group": "Websites",
+  "title": "A corporate platform for a pharmaceutical group with four product divisions",
+  "description": "Himont Group has spent 30 years building pharmaceutical, herbal, derma and consumer-health brands in Pakistan, with 230+ products reaching 18,000 pharmacies. The website has to speak to very different audiences at once – doctors and pharmacists, distributors, job seekers and the public – so the work focused on information architecture and a CMS the in-house team can run themselves.",
+  "tags": [
+    "Business Website",
+    "Healthcare",
+    "Pharmaceutical",
+    "React",
+    "Prismic CMS",
+    "JavaScript"
+  ],
+  "disciplines": "Frontend development · Information architecture · CMS integration",
+  "detail": "Audiences\n• Healthcare professionals – therapeutic areas and product information.\n• Partners and distributors – manufacturing, quality management and global supply chain.\n• Candidates – careers and company culture.\n• Public and press – CSR programmes, media and events.\n\nInformation architecture\n15+ pages grouped under About, Products, Supply Chain, Media & Events, CSR, Careers and Contact, including dedicated Pharmacovigilance, Manufacturing Facility, Quality Management and R&D pages that regulators and partners expect to find.\n\nKey sections\n• Product divisions: Pharmaceutical, Herbal, Derma and Consumer, each with its own listing.\n• Key therapeutic areas: CVRM, respiratory, dermatology, gastroenterology, obstetrics, gynaecology and paediatrics.\n• History in numbers: years of experience, employees, export countries, pharmacies covered and product count.\n• CSR: scholarships, internships, hospital donations, diagnostic camps and disaster relief.\n\nContent management\nThe site is a React single-page app, and its copy and imagery live in Prismic CMS. The Himont team updates products, events and CSR stories without developer help, and images are served optimised through Prismic's CDN.",
+  "images": [
+    {
+      "capture": "https://himont.com/",
+      "name": "home",
+      "alt": "Himont home hero: Innovating for Better Health",
+      "caption": "Home – mission-led hero for a broad audience"
+    },
+    {
+      "capture": "https://himont.com/",
+      "name": "therapeutic-areas",
+      "text": "Our Key Therapeutic Areas",
+      "offset": 120,
+      "alt": "Himont key therapeutic areas with icon grid",
+      "caption": "Therapeutic areas – a quick map for healthcare professionals"
+    },
+    {
+      "capture": "https://himont.com/our-products",
+      "name": "products",
+      "alt": "Himont products page with division listings",
+      "caption": "Products – four divisions, one consistent listing pattern"
+    },
+    {
+      "capture": "https://himont.com/csr",
+      "name": "csr",
+      "alt": "Himont corporate social responsibility page",
+      "caption": "CSR – community programmes managed through the CMS"
+    }
+  ],
+  "seo": {
+    "title": "Himont – Pharmaceutical Corporate Website",
+    "description": "Case study: Himont Group's React and Prismic CMS corporate website, structured for healthcare professionals, partners, candidates and the public.",
+    "keywords": [
+      "Himont",
+      "pharmaceutical website",
+      "healthcare",
+      "React",
+      "Prismic CMS",
+      "corporate website"
+    ],
+    "socialTitle": "",
+    "socialDescription": "",
+    "image": "",
+    "imageAlt": "",
+    "index": true,
+    "follow": true
+  }
+}

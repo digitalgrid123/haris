@@ -1,0 +1,74 @@
+{
+  "enabled": true,
+  "id": "nexoria",
+  "kind": "website",
+  "name": "Nexoria",
+  "logo": "assets/logo.png",
+  "liveUrl": "https://nexoria-delta.vercel.app/",
+  "codeUrl": "https://github.com/digitalgrid123/nexoria",
+  "category": "Agency Website",
+  "group": "Websites",
+  "title": "A studio website that sells craft through case studies, not slogans",
+  "description": "Nexoria is a concept website for a small San Francisco digital studio. Agencies win work by showing how they think, so the site is structured around case studies, a visible process and the people behind the work – built in Vue 3 with restrained motion that supports the content instead of competing with it.",
+  "tags": [
+    "Agency",
+    "Studio Website",
+    "Vue.js 3",
+    "Vite",
+    "GSAP",
+    "Lenis",
+    "Pinia"
+  ],
+  "disciplines": "UI design · Vue development · Motion design",
+  "detail": "Design direction\nA warm off-white palette, a single terracotta accent and geometric line illustrations give the studio a calm, editorial voice. Large type and generous spacing let the work speak.\n\nSite structure\n• Hero – animated geometric composition with count-up studio figures.\n• Featured work – case-study cards across digital, brand and print projects, each with its own impact metrics.\n• Studio – team profiles by role and background.\n• Testimonials – client quotes in a slider.\n• Contact – a single, clear \"Start a conversation\" call to action.\n• Navigation for Work, Studio, Journal, Approach, Process and Careers pages.\n\nInteraction details\nLenis smooth scrolling paired with GSAP scroll-triggered reveals, a Swiper testimonial slider, and a custom cursor. Motion is kept short and is consistent from page to page.\n\nBuild\nVue 3 Composition API, Vue Router for the multi-page structure, Pinia for shared state, VueUse composables, Tailwind CSS 4, bundled with Vite.",
+  "images": [
+    {
+      "capture": "https://nexoria-delta.vercel.app/",
+      "name": "home",
+      "alt": "Nexoria home hero with geometric illustration and studio figures",
+      "caption": "Home – editorial hero and studio figures"
+    },
+    {
+      "capture": "https://nexoria-delta.vercel.app/",
+      "name": "work",
+      "text": "Featured work",
+      "offset": 110,
+      "alt": "Nexoria featured work section with case-study cards",
+      "caption": "Featured work – case studies across digital, brand and print"
+    },
+    {
+      "capture": "https://nexoria-delta.vercel.app/",
+      "name": "studio",
+      "text": "12 people",
+      "offset": 220,
+      "alt": "Nexoria studio section introducing the team",
+      "caption": "Studio – a small team presented by role and background"
+    },
+    {
+      "capture": "https://nexoria-delta.vercel.app/",
+      "name": "testimonials",
+      "text": "Kind words",
+      "offset": 160,
+      "alt": "Nexoria client testimonials slider",
+      "caption": "Testimonials – a Swiper slider of client quotes"
+    }
+  ],
+  "seo": {
+    "title": "Nexoria – Vue 3 Agency Website",
+    "description": "Case study: Nexoria, a Vue 3, GSAP and Lenis website for a digital design studio, structured around case studies, team and testimonials.",
+    "keywords": [
+      "Nexoria",
+      "agency website",
+      "Vue 3",
+      "GSAP",
+      "Lenis",
+      "Vite"
+    ],
+    "socialTitle": "",
+    "socialDescription": "",
+    "image": "",
+    "imageAlt": "",
+    "index": true,
+    "follow": true
+  }
+}

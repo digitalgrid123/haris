@@ -1,0 +1,15 @@
+.shell { inline-size: min(1120px, calc(100% - 32px)); margin: auto; padding-block: 48px; animation: loading-appear 180ms ease-out 180ms both; }
+.hero, .section { border: 1px solid var(--border); border-radius: 28px; padding: clamp(24px, 5vw, 64px); margin-block-end: 24px; background: var(--surface); }
+.shell span, .shell i, .shell b, .portrait, .section > div { display: block; border-radius: 8px; background: color-mix(in srgb, var(--border) 55%, var(--surface)); }
+.hero { display: grid; grid-template-columns: 1fr 180px; gap: 32px; align-items: center; }
+.hero i { inline-size: 60%; block-size: 24px; margin-block-end: 24px; }
+.hero span { block-size: 30px; margin-block-end: 16px; }
+.hero span:nth-child(3) { inline-size: 80%; block-size: 16px; }
+.hero b { inline-size: 120px; block-size: 40px; margin-block-start: 24px; border-radius: 999px; }
+.portrait { aspect-ratio: 1; border-radius: 50%; }
+.section > span { inline-size: 35%; block-size: 32px; margin: 0 auto 32px; }
+.section > div { block-size: 180px; }
+.shell .label { background: transparent; color: var(--secondary); font-size: 12px; text-align: center; }
+@media (max-width: 600px) { .hero { grid-template-columns: 1fr; } .portrait { inline-size: 140px; justify-self: center; } }
+@keyframes loading-appear { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .shell { animation: none; } }

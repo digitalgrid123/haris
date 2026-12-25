@@ -1,0 +1,22 @@
+.content {
+  display: grid;
+  gap: 24px;
+  min-inline-size: 0;
+}
+
+.details {
+  display: grid;
+  gap: 24px;
+}
+
+.details h2 {
+  margin-block-end: 8px;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+@media (max-width: 760px) {
+  .content, .details {
+    gap: 20px;
+  }
+}

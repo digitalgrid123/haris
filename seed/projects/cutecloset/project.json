@@ -1,0 +1,68 @@
+{
+  "enabled": true,
+  "id": "cutecloset",
+  "kind": "store",
+  "name": "Cute Closet",
+  "logo": "assets/logo.png",
+  "liveUrl": "https://cutecloset.pk/",
+  "codeUrl": "",
+  "category": "E-commerce · Baby & Kids",
+  "group": "Shopify & E-commerce",
+  "title": "An online baby store for Pakistan, from newborn outfit sets to feeding essentials",
+  "description": "Cute Closet sells baby clothing, feeding sets, toys and bath-care products to parents across Pakistan. The store needed a big, colourful catalogue that parents can browse by child's age and product type, with sale pricing up front and checkout and delivery that fit local shoppers.",
+  "tags": [
+    "WooCommerce",
+    "WordPress",
+    "Elementor",
+    "E-commerce",
+    "Baby & Kids",
+    "Pakistan"
+  ],
+  "disciplines": "E-commerce development · Catalogue setup · Storefront design",
+  "detail": "Shoppers\nParents and gift buyers in Pakistan, mostly on mobile, shopping by child's age and occasion.\n\nCatalogue\n• Collections for New Born, Rompers, Baby Sets, Baby Gift Box, Girls, Toys, Bath & Care and Bibs & Burp Cloths.\n• Product titles that carry age range and contents (\"Shirt, Trouser & Cap · 0–3 Months\").\n• Prices in rupees (₨), with original and sale prices shown together.\n\nStorefront\n• Welcome bar and a \"Top sale this week\" carousel for feeding deals.\n• \"Start saving now\" promo block, plus a New Born collection grid.\n• Clean /collections and /products URLs for each category and item.\n• WhatsApp ordering: a floating WhatsApp button and order number on banners, for shoppers who prefer to order by chat.\n• Product pages with variant selection, trust badges (quality, nationwide delivery, secure checkout, support) and a note on advance shipping charges.\n• Footer with privacy, refund and terms pages and links to Facebook, TikTok and Instagram.\n\nPlatform\nWordPress with WooCommerce for products, cart and checkout, Elementor for page layouts, and Google Site Kit for analytics.",
+  "images": [
+    {
+      "capture": "https://cutecloset.pk/",
+      "name": "home",
+      "alt": "Cute Closet home page with top sale feeding deals",
+      "caption": "Home – weekly top-sale carousel"
+    },
+    {
+      "capture": "https://cutecloset.pk/",
+      "name": "newborn",
+      "text": "New Born Collection",
+      "offset": 140,
+      "alt": "Cute Closet New Born collection product grid with sale prices",
+      "caption": "New Born collection – age-labelled outfit sets with sale pricing"
+    },
+    {
+      "capture": "https://cutecloset.pk/collections/toys/",
+      "name": "toys",
+      "alt": "Cute Closet toys collection page",
+      "caption": "Collection page – toys"
+    },
+    {
+      "capture": "https://cutecloset.pk/products/apple-print-baby-3-complete-outfit-sets-3-colors-shirt-trouser-cap-0-3-months/",
+      "name": "product",
+      "alt": "Cute Closet product page for an apple print baby outfit set",
+      "caption": "Product page – variants, age range and price in ₨"
+    }
+  ],
+  "seo": {
+    "title": "Cute Closet – Baby & Kids E-commerce Store",
+    "description": "Case study: Cute Closet, a WooCommerce baby and kids store for Pakistan with age-based collections, sale pricing and local checkout.",
+    "keywords": [
+      "Cute Closet",
+      "baby store",
+      "WooCommerce",
+      "e-commerce Pakistan",
+      "kids clothing"
+    ],
+    "socialTitle": "",
+    "socialDescription": "",
+    "image": "",
+    "imageAlt": "",
+    "index": true,
+    "follow": true
+  }
+}

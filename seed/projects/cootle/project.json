@@ -1,0 +1,68 @@
+{
+  "enabled": true,
+  "id": "cootle",
+  "kind": "dashboard",
+  "name": "Cootle",
+  "logo": "assets/logo.png",
+  "liveUrl": "https://cootle.vercel.app/",
+  "codeUrl": "https://github.com/digitalgrid123/cootle",
+  "category": "SaaS · Product Team Workload",
+  "group": "Web Apps & SaaS",
+  "title": "A workload platform that ties every design task to a business outcome",
+  "description": "Product designers often hear vague feedback like \"make it better\", and leadership rarely sees what design work actually contributes. Cootle fixes both. Teams define product outcomes, map design efforts to business objectives, document each effort's result, and watch an Insights dashboard show where design creates value.",
+  "tags": [
+    "SaaS",
+    "Multi-tenant",
+    "Next.js 14",
+    "NextAuth.js",
+    "ApexCharts",
+    "React Hook Form",
+    "Bootstrap"
+  ],
+  "disciplines": "Product UI · Frontend development · Data visualisation",
+  "detail": "The problem\nDesign expectations are unclear, product and design teams pull towards different outcomes, and design's impact on revenue or customer satisfaction can't be measured at scale.\n\nCore workflows\n• Value Mapping – link predefined design efforts (user testing, journey maps, card sorting, interviews…) to business objectives such as revenue growth, customer acquisition or time-to-market, with definitions for every effort.\n• Purpose-driven tasks – every project starts with a purpose that states the problem, the desired outcomes and the planned design efforts.\n• Effort documentation – designers log each effort's type, outcome, purpose and links, then a reviewer marks the value as realised or not.\n• Insights dashboard – value proportion analysis (functional, transactional, experiential, identity), a design-effort focus ratio with per-category trend lines, and business-objective proportions, all filterable by quarter.\n\nTeam features\nMulti-company workspaces, member and admin roles, email invitations with real-time notifications, and passwordless email-code login.\n\nFrontend\nNext.js 14 with NextAuth.js and JWT sessions, React Hook Form with Yup validation, ApexCharts for insights, a Quill rich-text editor, React Bootstrap, React Select and Toastify. It talks to the Cootle API (see the Backend tab).",
+  "images": [
+    {
+      "file": "assets/insight.webp",
+      "name": "insights",
+      "alt": "Cootle Insights dashboard with value proportion, design effort focus and business objective charts",
+      "caption": "Insights – where design effort creates value, by quarter"
+    },
+    {
+      "file": "assets/mapping.webp",
+      "name": "value-mapping",
+      "alt": "Cootle Value Mapping linking design efforts to the revenue growth objective",
+      "caption": "Value Mapping – design efforts mapped to business objectives"
+    },
+    {
+      "file": "assets/project.webp",
+      "name": "purpose",
+      "alt": "Cootle project purpose card with desired outcomes and design efforts",
+      "caption": "Purpose – every project starts with a problem and desired outcomes"
+    },
+    {
+      "file": "assets/documentation.webp",
+      "name": "efforts",
+      "alt": "Cootle effort documentation with outcome, purpose, links and value status",
+      "caption": "Effort documentation – outcomes logged and value reviewed"
+    }
+  ],
+  "seo": {
+    "title": "Cootle – Design Workload & Value SaaS",
+    "description": "Case study: Cootle, a multi-tenant SaaS that maps design efforts to business objectives and visualises design impact in an insights dashboard.",
+    "keywords": [
+      "Cootle",
+      "SaaS",
+      "design operations",
+      "value mapping",
+      "Next.js",
+      "dashboard"
+    ],
+    "socialTitle": "",
+    "socialDescription": "",
+    "image": "",
+    "imageAlt": "",
+    "index": true,
+    "follow": true
+  }
+}

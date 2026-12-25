@@ -1,0 +1,72 @@
+{
+  "enabled": true,
+  "id": "docuforge",
+  "kind": "dashboard",
+  "name": "DocuForge",
+  "logo": "assets/logo.png",
+  "liveUrl": "https://docuforge-ukns.vercel.app/",
+  "codeUrl": "https://github.com/digitalgrid123/docuforge",
+  "category": "SaaS · Developer Tool",
+  "group": "Web Apps & SaaS",
+  "title": "A documentation workspace that reads your code and writes the Markdown for you",
+  "description": "Developers postpone documentation because writing it by hand is slow and it goes stale the moment the code changes. DocuForge flips the workflow: paste or upload source code, and the app parses it, extracts every function, class and dependency, scores its quality, and produces structured Markdown that can be edited live and published from a personal dashboard.",
+  "tags": [
+    "SaaS",
+    "Developer Tools",
+    "AI",
+    "Next.js",
+    "TypeScript",
+    "NextAuth.js",
+    "Tailwind CSS"
+  ],
+  "disciplines": "Product design · Full-stack development · Code analysis",
+  "detail": "The problem\nDocumentation is the first thing cut when deadlines are tight. Existing generators either only handle one language or output raw comment dumps that nobody wants to read.\n\nWhat DocuForge does\n• Parses source in 13+ languages, including TypeScript, Python, Go and Rust.\n• Extracts functions, classes, dependencies and usage examples into a consistent Markdown structure.\n• Calculates cyclomatic complexity and a maintainability score, so the docs double as a code-health report.\n• Exports to Markdown, PDF or HTML.\n\nProduct flow\n1. Sign up or log in (NextAuth.js sessions).\n2. Create a documentation project and drop in code.\n3. Review the generated docs in a split editor with real-time Markdown preview.\n4. Keep the project private, or publish it to the public Explore page.\n\nUnder the hood\nNext.js App Router with TypeScript, server-side analysis routes, authenticated CRUD for projects and visibility controls, and a marketing site with features, pricing and an explore gallery.",
+  "images": [
+    {
+      "capture": "https://docuforge-ukns.vercel.app/",
+      "name": "landing",
+      "alt": "DocuForge landing page: Forge Beautiful Documentation",
+      "caption": "Landing page – the value proposition and primary call to action"
+    },
+    {
+      "capture": "https://docuforge-ukns.vercel.app/",
+      "name": "features",
+      "text": "Everything you need to document your code",
+      "offset": 140,
+      "alt": "DocuForge feature grid: 13+ languages, lightning fast, multiple formats, easy sharing, offline ready, smart analysis",
+      "caption": "Feature grid – languages, export formats and analysis"
+    },
+    {
+      "capture": "https://docuforge-ukns.vercel.app/",
+      "name": "cta",
+      "text": "Ready to transform your documentation",
+      "offset": 260,
+      "alt": "DocuForge closing call to action: Ready to transform your documentation?",
+      "caption": "Conversion – the closing call to action"
+    },
+    {
+      "capture": "https://docuforge-ukns.vercel.app/register",
+      "name": "register",
+      "alt": "DocuForge account registration screen",
+      "caption": "Sign-up – authentication handled with NextAuth.js"
+    }
+  ],
+  "seo": {
+    "title": "DocuForge – AI Code Documentation SaaS",
+    "description": "Case study: DocuForge, a Next.js SaaS that analyzes code in 13+ languages, scores maintainability and generates editable Markdown documentation.",
+    "keywords": [
+      "DocuForge",
+      "documentation generator",
+      "SaaS",
+      "Next.js",
+      "NextAuth",
+      "code analysis"
+    ],
+    "socialTitle": "",
+    "socialDescription": "",
+    "image": "",
+    "imageAlt": "",
+    "index": true,
+    "follow": true
+  }
+}

@@ -1,0 +1,12 @@
+.frame { display: flex; align-items: center; justify-content: center; padding: 2px; overflow: hidden; border: 1px solid #d0dbe7; border-radius: 24px; background: #d6e8ff; }
+.interface { display: flex; inline-size: 100%; block-size: 890px; overflow: hidden; border-radius: 20px; box-shadow: 0 0 200px 20px rgb(60 94 136 / 60%); }
+.sidebar { display: flex; flex: 0 0 210px; flex-direction: column; justify-content: space-between; align-items: center; block-size: 100%; border: 1px solid #e6e6ef; border-radius: 20px 0 0 20px; background: #fff; }
+.sidebar img { inline-size: 208px; }
+.main { flex: 1; min-inline-size: 0; border: 1px solid #e6e6ef; border-inline-start: 0; border-radius: 0 20px 20px 0; background: #fafbfc; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; block-size: 56px; padding: 8px; border-block-end: 1px solid #e6e6ef; background: #fff; }
+.nav img { flex-shrink: 0; }
+.body { padding-block-start: 32px; }
+.body img { inline-size: 100%; block-size: auto; }
+.screen { position: relative; inline-size: 100%; block-size: auto; aspect-ratio: 802 / 551; border-radius: 20px; box-shadow: 0 0 200px 20px rgb(60 94 136 / 60%); }
+@media (max-width: 61.99rem) { .interface { block-size: 600px; } .sidebar { flex-basis: 160px; } .sidebar img { inline-size: 158px; } }
+@media (max-width: 61.99rem) { .frame { padding: 4px; border-radius: 12px; } .screen { border-radius: 10px; } }

@@ -1,0 +1,32 @@
+.gallery { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; overflow: hidden; border-radius: 24px; }
+.gallery[hidden] { display: none; }
+.galleryStage { position: relative; }
+.interactive { position: absolute; inset: 0; block-size: 80vh; min-block-size: 480px; overflow: hidden; border-radius: 24px; visibility: hidden; pointer-events: none; }
+.galleryStage[data-ready="true"] .interactive { visibility: visible; pointer-events: auto; }
+.interactive canvas { display: block; inline-size: 100%; block-size: 100%; cursor: grab; touch-action: none; }
+.interactive canvas[data-dragging="true"] { cursor: grabbing; }
+.hoverCaption { position: absolute; z-index: 3; transform: translate(-50%, calc(-50% - 90px)); max-inline-size: 240px; padding: 6px 10px; border-radius: 8px; background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(6px); color: var(--foreground); box-shadow: 0 6px 16px var(--shadow-color); pointer-events: none; font-size: 12px; animation: captionIn 150ms ease; }
+.hoverCaption strong, .hoverCaption span { display: block; }
+.hoverCaption span { opacity: 0.5; }
+@keyframes captionIn { from { opacity: 0; } to { opacity: 1; } }
+.photo { display: block; overflow: hidden; padding: 0; border: 0; background: var(--border); cursor: zoom-in; }
+.photo img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 9 / 16; object-fit: cover; transition: transform 300ms ease; }
+.photo:hover img { transform: scale(1.05); }
+.dialog { position: fixed; inset: 0; inline-size: 100%; max-inline-size: 100%; block-size: 100%; max-block-size: 100%; margin: auto; padding: 24px; border: 0; background: transparent; color: white; }
+.dialog::backdrop { background: rgb(1 10 28 / 90%); backdrop-filter: blur(8px); }
+.viewer { position: relative; display: flex; flex-direction: column; inline-size: fit-content; max-inline-size: 100%; margin: auto; }
+.fullImage { inline-size: auto; max-inline-size: 100%; block-size: min(76dvh, 1000px); object-fit: contain; border-radius: 12px; }
+.close { position: absolute; z-index: 1; inset-block-start: 8px; inset-inline-end: 8px; inline-size: 44px; block-size: 44px; border: 0; border-radius: 50%; background: rgb(255 255 255 / 94%); color: #011438; font-size: 28px; cursor: pointer; }
+.controls { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-block-start: 16px; }
+.controls button { flex-shrink: 0; inline-size: 44px; block-size: 44px; border: 1px solid #ffffff55; border-radius: 50%; background: transparent; color: white; font-size: 24px; cursor: pointer; }
+.controls p { text-align: center; font-size: 14px; }
+.controls span { display: block; margin-block-start: 4px; opacity: 0.6; font-size: 12px; }
+@media (max-width: 62rem) { .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 40rem) { .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .dialog { padding: 12px; } }
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .galleryStage { block-size: 80vh; min-block-size: 480px; }
+  .galleryStage > .gallery { position: absolute; inset: 0; overflow-y: auto; }
+  /* The static grid has different tile positions. Only show it if WebGL fails,
+     so loading never visibly swaps between two different arrangements. */
+  .galleryStage:not([data-failed="true"]) > .gallery { visibility: hidden; }
+}

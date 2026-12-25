@@ -1,0 +1,375 @@
+{
+  "workOrder": [
+    "docuforge",
+    "cootle",
+    "assetilo",
+    "swiftboard",
+    "lpgsundries",
+    "heylie",
+    "cutecloset",
+    "himont",
+    "harrive",
+    "nexoria",
+    "creora",
+    "cootle-api",
+    "assetilo-api"
+  ],
+  "footer": {
+    "footerLinkedIn": "https://www.linkedin.com/in/muhammad-haris-66a22b37a/",
+    "footerGitHub": "https://github.com/digitalgrid123",
+    "footerX": ""
+  },
+  "about": {
+    "set": {
+      "biography": "I'm Muhammad Haris, a software engineer in Lahore, currently at BJS Soft Solutions. I build SaaS applications, custom websites and full-stack web solutions, mostly with React.js, Next.js and TypeScript. On the server side I work with Next.js server functionality, Node.js, Express.js, NestJS and MongoDB, and with Django for some projects.\n\nI pay close attention to the details that make an interface feel right: turning a Figma design into a pixel-accurate layout, refining complex interactions, and building smooth animations with GSAP and Framer Motion. I also build and customise e-commerce stores on Shopify and WooCommerce.\n\nI value clean, maintainable code, clear communication, and solutions that solve real problems."
+    },
+    "industriesAdd": [
+      "E-commerce",
+      "Fashion & Apparel",
+      "Retail",
+      "Productivity Tools"
+    ]
+  },
+  "resume": {
+    "skillGroups": [],
+    "sectionEntries": {
+      "Projects": [
+        {
+          "enabled": true,
+          "projectId": "docuforge",
+          "date": "SaaS · Next.js",
+          "title": "DocuForge",
+          "subtitle": "AI code documentation generator",
+          "description": "Parses code in 13+ languages, scores maintainability and generates editable Markdown docs with NextAuth.js accounts and public or private projects.",
+          "tags": [
+            "Next.js",
+            "TypeScript",
+            "NextAuth.js"
+          ]
+        },
+        {
+          "enabled": true,
+          "projectId": "cootle",
+          "date": "SaaS · Next.js + Django",
+          "title": "Cootle",
+          "subtitle": "Design workload & value platform",
+          "description": "Multi-tenant SaaS that maps design efforts to business objectives, with purpose-driven tasks, effort reviews and an ApexCharts insights dashboard. Backed by a Django REST API with 70+ endpoints, JWT auth and WebSocket invitations.",
+          "tags": [
+            "Next.js",
+            "Django REST Framework",
+            "PostgreSQL"
+          ]
+        },
+        {
+          "enabled": true,
+          "projectId": "assetilo",
+          "date": "SaaS · Next.js + NestJS",
+          "title": "Assetilo",
+          "subtitle": "AI asset management platform",
+          "description": "Multi-site asset register with issues, documents, audit logs and an insights dashboard, plus AI agents for health, maintenance, compliance, finance and utilisation. Backed by a NestJS + TypeORM API with about 168 endpoints and an OpenAI chat assistant.",
+          "tags": [
+            "Next.js",
+            "NestJS",
+            "MySQL"
+          ]
+        },
+        {
+          "enabled": true,
+          "projectId": "lpgsundries",
+          "date": "Shopify",
+          "title": "LPG Sundries",
+          "subtitle": "Made-to-order apparel store",
+          "description": "Customised Shopify Horizon theme with weight comparison, a hoodie + jogger bundle offer and gift cards for a US streetwear brand.",
+          "tags": [
+            "Shopify",
+            "Liquid"
+          ]
+        },
+        {
+          "enabled": true,
+          "projectId": "swiftboard",
+          "date": "Chrome Extension",
+          "title": "SwiftBoard",
+          "subtitle": "Snippet & content sharing side panel",
+          "description": "Published Chrome extension that inserts saved snippets, links and media into any input or rich-text editor, with a clipboard fallback, keyboard shortcuts and synced boards.",
+          "tags": [
+            "Chrome Extension",
+            "JavaScript"
+          ]
+        },
+        {
+          "enabled": true,
+          "projectId": "heylie",
+          "date": "E-commerce · Next.js",
+          "title": "Heylie",
+          "subtitle": "Hebrew-first fashion store",
+          "description": "Right-to-left storefront for modest, maternity and plus-size fashion with Redux state and an AI-assisted catalogue.",
+          "tags": [
+            "Next.js",
+            "Redux",
+            "RTL"
+          ]
+        },
+        {
+          "enabled": true,
+          "projectId": "cutecloset",
+          "date": "WooCommerce",
+          "title": "Cute Closet",
+          "subtitle": "Baby & kids store, Pakistan",
+          "description": "WooCommerce store with age-based collections, sale pricing in rupees and WhatsApp ordering.",
+          "tags": [
+            "WooCommerce",
+            "WordPress",
+            "Elementor"
+          ]
+        },
+        {
+          "enabled": true,
+          "projectId": "himont",
+          "date": "Corporate · React",
+          "title": "Himont",
+          "subtitle": "Pharmaceutical group website",
+          "description": "15+ page React site managed in Prismic CMS for a group with four product divisions and 230+ products.",
+          "tags": [
+            "React",
+            "Prismic CMS"
+          ]
+        },
+        {
+          "enabled": true,
+          "projectId": "harrive",
+          "date": "Agency · Next.js",
+          "title": "Harrive",
+          "subtitle": "Creative studio landing page",
+          "description": "Conversion-focused studio site that leads visitors from proof and services to featured projects, an FAQ and an in-page call scheduler.",
+          "tags": [
+            "Next.js",
+            "Lenis"
+          ]
+        },
+        {
+          "enabled": true,
+          "projectId": "nexoria",
+          "date": "Agency · Vue 3",
+          "title": "Nexoria",
+          "subtitle": "Digital studio website",
+          "description": "Case-study driven studio site with Lenis smooth scrolling, GSAP reveals and a testimonial slider.",
+          "tags": [
+            "Vue.js 3",
+            "GSAP"
+          ]
+        },
+        {
+          "enabled": true,
+          "projectId": "creora",
+          "date": "Landing page · Next.js",
+          "title": "Creora",
+          "subtitle": "Motion-led art portfolio",
+          "description": "Single-page gallery experience with GSAP scroll animations and an interactive marquee.",
+          "tags": [
+            "Next.js 15",
+            "GSAP"
+          ]
+        }
+      ]
+    },
+    "set": {
+      "name": "Muhammad Haris",
+      "role": "Software Engineer",
+      "experience": "4+ Years Experience",
+      "seo": {
+        "description": "Muhammad Haris, Software Engineer in Lahore. Experience at BJS Soft Solutions, M2Logix and Sinecure, plus projects, skills and education."
+      }
+    },
+    "replaceSections": {
+      "Work Experience": [
+        {
+          "enabled": true,
+          "projectId": "",
+          "date": "Jan 2026 – Present",
+          "title": "Software Engineer",
+          "subtitle": "BJS Soft Solutions · Lahore, Pakistan",
+          "description": "I build SaaS applications, custom websites, Shopify applications and interactive web experiences, with a strong focus on frontend engineering, performance and attention to detail. My work covers complex dashboards, application interfaces, responsive landing pages and CMS integrations, plus Next.js server-side logic that connects interfaces to backend services. Much of it is turning Figma designs into pixel-accurate interfaces and building custom interactions and animations with GSAP and Framer Motion.",
+          "tags": [
+            "React.js",
+            "Next.js",
+            "TypeScript",
+            "Shopify",
+            "GSAP",
+            "Framer Motion",
+            "Figma to Code"
+          ]
+        },
+        {
+          "enabled": true,
+          "projectId": "",
+          "date": "Oct 2024 – Dec 2025",
+          "title": "Frontend Developer",
+          "subtitle": "M2Logix · Lahore, Pakistan",
+          "description": "I built responsive, high-performance web applications with Next.js and Vue.js across the full frontend lifecycle: design implementation, coding, testing and deployment. I managed multiple projects in Jira (task allocation, sprint planning and progress tracking), set up structured Jira workflows that cut task completion time, and worked closely with design, backend and QA teams. I also mentored junior developers and ran knowledge-sharing sessions. Key projects shipped ahead of schedule, with faster load times and better UI/UX.",
+          "tags": [
+            "Next.js",
+            "Vue.js",
+            "Jira",
+            "Agile",
+            "Testing",
+            "Mentoring"
+          ]
+        },
+        {
+          "enabled": true,
+          "projectId": "",
+          "date": "Feb 2023 – Oct 2024",
+          "title": "Frontend Developer",
+          "subtitle": "Sinecure · Lahore, Pakistan",
+          "description": "I did frontend development with React.js and Next.js, from custom portfolio websites and detailed website recreations to SaaS dashboards and web applications. I turned designs and existing interfaces into responsive, pixel-accurate builds, and created reusable UI components with a focus on performance and consistent behaviour across browsers and devices.",
+          "tags": [
+            "React.js",
+            "Next.js",
+            "Responsive UI",
+            "Reusable Components",
+            "SaaS Dashboards"
+          ]
+        },
+        {
+          "enabled": true,
+          "projectId": "",
+          "date": "Feb 2022 – Jan 2023",
+          "title": "Business Developer",
+          "subtitle": "Sinecure · Lahore, Pakistan",
+          "description": "I managed Top Rated Upwork profiles in web design and development. I wrote tailored proposals every day, handled client acquisition, negotiation and communication, and coordinated with design and development teams to deliver projects and build long-term client relationships.",
+          "tags": [
+            "Upwork",
+            "Client Acquisition",
+            "Proposals",
+            "Negotiation",
+            "Client Communication"
+          ]
+        }
+      ],
+      "Education": [
+        {
+          "enabled": true,
+          "projectId": "",
+          "date": "Sep 2019 – May 2023",
+          "title": "Bachelor of Business & Information Technology (BBIT)",
+          "subtitle": "University of the Punjab · Lahore, Pakistan",
+          "description": "Business and Information Technology.",
+          "tags": [
+            "Business",
+            "Information Technology"
+          ]
+        }
+      ]
+    },
+    "sectionSet": {
+      "Certifications": {
+        "enabled": false
+      }
+    },
+    "skillsReplace": [
+      {
+        "enabled": true,
+        "title": "Frontend",
+        "tags": [
+          "React.js",
+          "Next.js",
+          "TypeScript",
+          "JavaScript",
+          "Vue.js",
+          "Tailwind CSS",
+          "Responsive Design",
+          "Figma to Code"
+        ]
+      },
+      {
+        "enabled": true,
+        "title": "Animation & Interaction",
+        "tags": [
+          "GSAP",
+          "Framer Motion",
+          "Lenis",
+          "Custom Interactions",
+          "Micro-interactions"
+        ]
+      },
+      {
+        "enabled": true,
+        "title": "Backend",
+        "tags": [
+          "Node.js",
+          "Express.js",
+          "NestJS",
+          "MongoDB",
+          "Mongoose",
+          "Django",
+          "Django REST Framework",
+          "PostgreSQL",
+          "JWT Auth",
+          "Django Channels / WebSockets",
+          "REST API Design",
+          "Swagger / OpenAPI",
+          "Render"
+        ]
+      },
+      {
+        "enabled": true,
+        "title": "E-commerce",
+        "tags": [
+          "Shopify",
+          "Liquid",
+          "Shopify Theme Customisation",
+          "WooCommerce",
+          "WordPress",
+          "Product Catalogues",
+          "Bundles & Gift Cards",
+          "Checkout UX"
+        ]
+      },
+      {
+        "enabled": true,
+        "title": "Browser Extensions",
+        "tags": [
+          "Chrome Extensions",
+          "Manifest V3",
+          "Side Panel API",
+          "Content Scripts",
+          "Extension Messaging",
+          "Chrome Web Store Publishing"
+        ]
+      },
+      {
+        "enabled": true,
+        "title": "Workflow & Collaboration",
+        "tags": [
+          "Jira",
+          "Agile / Scrum",
+          "Sprint Planning",
+          "Mentoring",
+          "Client Communication",
+          "Upwork"
+        ]
+      }
+    ]
+  },
+  "home": {
+    "featuredProjects": [
+      "cootle",
+      "assetilo",
+      "docuforge",
+      "lpgsundries",
+      "swiftboard",
+      "himont"
+    ],
+    "workDescription": "A few highlights: a full-stack SaaS platform, an AI developer tool, a Shopify store, a Chrome extension and a corporate website.",
+    "set": {
+      "experience": "4+ Years Experience",
+      "heroDescription": "Software engineer building SaaS applications, custom websites and full-stack web solutions with React, Next.js and TypeScript.",
+      "seoDescription": "Muhammad Haris, Software Engineer in Lahore, building SaaS applications, custom websites and full-stack web solutions with React.js, Next.js, TypeScript and Node.js.",
+      "coverTitle": "HARRIS"
+    }
+  },
+  "workPage": {
+    "note": "SaaS products, websites, Shopify and e-commerce stores, and browser extensions. Pick a category to explore."
+  }
+}

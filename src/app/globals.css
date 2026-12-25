@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --background: #f5f7ff;
+  --foreground: #10182b;
+  --secondary: #62708a;
+  --muted: #8d98ad;
+  --border: #d0d9ff;
+  --surface: #ffffff;
+  --surface-sunken: #f4f6fc;
+  --accent: #465dd4;
+  --navigation-foreground: #011438;
+  --navigation-surface: rgb(245 248 255 / 90%);
+  --navigation-border: #c2cff0;
+  --navigation-indicator: #ff4400;
+  --on-indicator: #ffffff;
+  --shadow-color: rgb(1 20 56 / 8%);
+  --tag-text: var(--navigation-foreground);
+  --danger-surface: #fff5f5;
+  --danger-border: #f2cece;
+  --danger-foreground: #a12d2d;
+  --success-surface: #f0faf5;
+  --success-border: #bfe2ce;
+  --success-foreground: #216646;
+  --section-spacing: clamp(3rem, 2rem + 4vw, 6rem);
+  --container-padding: clamp(1rem, 0.5rem + 2vw, 2rem);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-secondary: var(--secondary);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-surface: var(--surface);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-inter), Arial, sans-serif;
+  --spacing-section: var(--section-spacing);
+}
+
+@theme {
+  --spacing: 0.25rem;
+  --container-shell: 82.5rem;
+  --container-prose: 40rem;
+  --text-hero: clamp(2rem, 1.5rem + 2vw, 2.75rem);
+  --text-hero--line-height: 1.1;
+  --text-heading: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  --text-heading--line-height: 1.25;
+  --text-subheading: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --text-subheading--line-height: 1.5;
+  --text-body: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  --text-body--line-height: 1.7;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.6;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.5;
+  --text-metadata: 0.75rem;
+  --text-metadata--line-height: 1.5;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    min-block-size: 100dvh;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    -webkit-font-smoothing: antialiased;
+    overflow-wrap: anywhere;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  img, video {
+    display: block;
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@utility container-shell {
+  inline-size: min(calc(100% - 2 * var(--container-padding)), var(--container-shell));
+  margin-inline: auto;
+
+  @media (min-width: 36rem) {
+    max-inline-size: 33.75rem;
+  }
+
+  @media (min-width: 48rem) {
+    max-inline-size: 45rem;
+  }
+
+  @media (min-width: 62rem) {
+    max-inline-size: 60rem;
+  }
+
+  @media (min-width: 75rem) {
+    max-inline-size: 71.25rem;
+  }
+
+  @media (min-width: 87.5rem) {
+    max-inline-size: 82.5rem;
+  }
+}

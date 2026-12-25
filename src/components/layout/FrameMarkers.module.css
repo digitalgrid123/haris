@@ -1,0 +1,19 @@
+.markers {
+  position: absolute;
+  z-index: 2;
+  inset: -4px;
+  pointer-events: none;
+}
+
+.markers > span {
+  position: absolute;
+  inline-size: 7px;
+  block-size: 7px;
+  border: 1px solid var(--accent);
+  background: var(--surface);
+}
+
+.topLeft { inset-block-start: 0; inset-inline-start: 0; }
+.topRight { inset-block-start: 0; inset-inline-end: 0; }
+.bottomLeft { inset-block-end: 0; inset-inline-start: 0; }
+.bottomRight { inset-block-end: 0; inset-inline-end: 0; }

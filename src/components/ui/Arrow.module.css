@@ -1,0 +1,12 @@
+.arrow {
+  display: inline-block;
+  inline-size: 1.5em;
+  block-size: 1.5em;
+  flex: 0 0 auto;
+  vertical-align: middle;
+  background-color: currentColor;
+  mask: url("/icons/arrow.svg") center / contain no-repeat;
+}
+.arrow[data-direction="left"] { rotate: 180deg; }
+.arrow[data-direction="up-right"] { rotate: -45deg; }
+.arrow[data-direction="down"] { rotate: 90deg; }
