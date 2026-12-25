@@ -10,19 +10,63 @@
   "group": "Web Apps & SaaS",
   "title": "An asset management platform with AI agents that watch health, maintenance and compliance",
   "description": "Assetilo replaces the spreadsheets, emails and scattered tools organisations use to track physical assets. Teams register assets per site and department, log issues, documents and updates, and get one source of truth across every location. AI agents then monitor the portfolio and flag what needs attention, and an assistant answers questions about it in plain language.",
-  "tags": ["Next.js", "TypeScript", "Redux Toolkit", "Tailwind CSS", "Chart.js", "GSAP", "Framer Motion", "AI Agents"],
+  "tags": [
+    "Next.js",
+    "TypeScript",
+    "Redux Toolkit",
+    "Tailwind CSS",
+    "Chart.js",
+    "GSAP",
+    "Framer Motion",
+    "AI Agents"
+  ],
   "disciplines": "Product UI · Frontend development · Data visualisation",
   "detail": "The problem\nAssets tracked across spreadsheets, emails and tools with no single source of truth; idle assets at some sites and overstretched ones at others; and repair-or-replace decisions made on guesswork.\n\nProduct\n• Organisations, sites, departments and locations, with members invited by email and a workspace switcher.\n• Asset register with categories, criticality, asset state, health and compliance statuses, all configurable per organisation.\n• Asset overview with tabs for issues and sub-issues, documents, updates and a full audit log, plus image cropping on upload.\n• People pages with activity logs and notes.\n• Insights dashboard – metric cards, lifecycle and trend charts, utilisation and department-health cards.\n\nAI agents\nHealth, maintenance, compliance, finance and utilisation agents detect degradation before failure, flag overdue or high-risk assets, track inspections and certifications, surface underused assets and spot overspend. Alerts appear in an agent feed with summaries, and a chat sidebar lets users ask questions about their assets.\n\nBuild\nNext.js App Router with TypeScript, Redux Toolkit with redux-persist, Formik and Yup forms, Axios with JWT cookies, Google sign-in and email OTP verification, Chart.js charts, and GSAP and Framer Motion on the marketing landing page. Recent work made modals, popovers and auth screens fit small screens.",
   "images": [
-    { "capture": "https://assetilo-frontend.vercel.app", "name": "home", "alt": "Assetilo landing page hero", "caption": "Landing – one source of truth for every asset" },
-    { "capture": "https://assetilo-frontend.vercel.app", "name": "problems", "at": 0.25, "alt": "Assetilo landing section on fragmented asset data", "caption": "The problem – fragmented data, downtime and guesswork" },
-    { "capture": "https://assetilo-frontend.vercel.app", "name": "agents", "at": 0.5, "alt": "Assetilo AI agents section", "caption": "AI agents – health, maintenance, compliance, finance and utilisation" },
-    { "capture": "https://assetilo-frontend.vercel.app", "name": "ask", "at": 0.75, "alt": "Assetilo ask-questions section", "caption": "Ask questions – answers about your assets in plain language" }
+    {
+      "capture": "https://assetilo-frontend.vercel.app",
+      "name": "home",
+      "alt": "Assetilo landing page hero",
+      "caption": "The landing page, with a preview of the dashboard above the fold"
+    },
+    {
+      "capture": "https://assetilo-frontend.vercel.app",
+      "name": "problems",
+      "at": 0.25,
+      "alt": "Assetilo landing section on fragmented asset data",
+      "caption": "The problem section: scattered data, reactive maintenance and no clear ownership"
+    },
+    {
+      "capture": "https://assetilo-frontend.vercel.app",
+      "name": "agents",
+      "at": 0.5,
+      "alt": "Assetilo AI agents section",
+      "caption": "Six AI agents, each watching one part of the asset portfolio"
+    },
+    {
+      "capture": "https://assetilo-frontend.vercel.app",
+      "name": "ask",
+      "at": 0.75,
+      "alt": "Assetilo ask-questions section",
+      "caption": "Users ask questions about their assets and get answers based on their own data"
+    }
   ],
   "seo": {
-    "title": "Assetilo – AI Asset Management Platform",
-    "description": "Case study: Assetilo, a Next.js asset management SaaS with multi-site registers, insights dashboards and AI agents for health, maintenance and compliance.",
-    "keywords": ["Assetilo", "asset management", "SaaS", "Next.js", "AI agents", "dashboard"],
-    "socialTitle": "", "socialDescription": "", "image": "", "imageAlt": "", "index": true, "follow": true
+    "title": "Assetilo: AI Asset Management SaaS | Muhammad Haris",
+    "description": "Assetilo is a Next.js asset management app for multi-site teams. It tracks assets, issues and audits, and uses AI agents to flag health and compliance risks.",
+    "keywords": [
+      "Assetilo",
+      "asset management",
+      "SaaS",
+      "Next.js",
+      "AI agents",
+      "dashboard"
+    ],
+    "socialTitle": "",
+    "socialDescription": "",
+    "image": "",
+    "imageAlt": "",
+    "index": true,
+    "follow": true
   }
 }

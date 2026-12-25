@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Funnel_Display, Geist, Inter } from "next/font/google";
-import { site } from "@/config/site";
+import { person, site } from "@/config/site";
+import { robotsFor, siteName } from "@/server/services/page-seo";
 import { MotionRoot } from "@/components/motion/MotionRoot";
 import { PublicExperience } from "@/components/intro/PublicExperience";
 import { Analytics } from "@/components/analytics/Analytics";
@@ -26,24 +27,32 @@ const geist = Geist({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.name} — Portfolio`, template: `%s | ${site.name}` },
+  title: { default: siteName, template: `%s | ${person.fullName}` },
   description: site.description,
-  alternates: { canonical: "/" },
+  applicationName: siteName,
+  authors: [{ name: person.fullName, url: `${site.url}/` }],
+  creator: person.fullName,
+  publisher: person.fullName,
+  category: "technology",
+  alternates: { types: { "text/markdown": "/llms.txt" } },
+  formatDetection: { telephone: false, address: false, email: false },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "/",
-    siteName: `${site.name} — Portfolio`,
-    title: `${site.name} — Portfolio`,
+    siteName,
+    title: siteName,
     description: site.description,
   },
   twitter: {
-    card: "summary",
-    title: `${site.name} — Portfolio`,
+    card: "summary_large_image",
+    title: siteName,
     description: site.description,
   },
-  robots: { index: site.isConfigured, follow: site.isConfigured },
-  ...(process.env.GOOGLE_SITE_VERIFICATION?.trim() ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION.trim() } } : {}),
+  robots: robotsFor(site.isConfigured, site.isConfigured),
+  verification: {
+    ...(process.env.GOOGLE_SITE_VERIFICATION?.trim() ? { google: process.env.GOOGLE_SITE_VERIFICATION.trim() } : {}),
+    ...(process.env.BING_SITE_VERIFICATION?.trim() ? { other: { "msvalidate.01": process.env.BING_SITE_VERIFICATION.trim() } } : {}),
+  },
 };
 
 export const viewport: Viewport = {

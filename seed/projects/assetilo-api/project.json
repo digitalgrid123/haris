@@ -9,19 +9,60 @@
   "category": "Backend · REST API",
   "group": "Backend",
   "title": "A NestJS API with 160+ endpoints, scheduled AI agents and a chat assistant",
-  "description": "The backend behind Assetilo: a NestJS 11 and TypeORM service on MySQL with about 168 endpoints, documented in Swagger. It covers authentication, multi-site organisations, the asset register and audit trail, and the AI layer – five monitoring agents that run on schedules, plus an OpenAI-powered chat assistant.",
-  "tags": ["NestJS", "TypeScript", "TypeORM", "MySQL", "Redis", "OpenAI", "Swagger / OpenAPI", "Render"],
+  "description": "The backend behind Assetilo: a NestJS 11 and TypeORM service on MySQL with about 168 endpoints, documented in Swagger. It handles sign-in, multi-site organisations, the asset register and audit trail, and the AI layer: five monitoring agents that run on a schedule, plus a chat assistant built on the OpenAI API.",
+  "tags": [
+    "NestJS",
+    "TypeScript",
+    "TypeORM",
+    "MySQL",
+    "Redis",
+    "OpenAI",
+    "Swagger / OpenAPI",
+    "Render"
+  ],
   "disciplines": "Backend development · API design · AI integration",
   "detail": "Domain model\n26 entities, including organizations, sites, site members, departments, locations, assets, asset issues, documents, updates and audit logs, people with notes and activity logs, configurable categories, criticalities, asset, health and compliance statuses, tasks, chat sessions and messages, and agent configurations and alerts.\n\nModules\nAuth, organization, asset, departments, people, location, global attributes, upload, insight, chat, email, cache, maintenance, backup, health and seed.\n\nAuth and security\nJWT with Passport, Google sign-in through google-auth-library, email OTP codes via Nodemailer, Helmet, compression, cookie-parser, request throttling and Joi-validated configuration.\n\nAI layer\nHealth, maintenance, compliance, finance and utilisation agent services analyse asset data and raise alerts. A chat module keeps sessions and messages and answers questions through the OpenAI API.\n\nOperations\nScheduled jobs with @nestjs/schedule (daily agent and housekeeping runs, a five-minute job and weekly backups), Redis caching via ioredis, S3-compatible uploads, Winston logging with daily rotating files, Terminus health checks, and a themed Swagger UI at /api/docs. Deployed on Render.",
   "images": [
-    { "capture": "https://assetilo-backend.onrender.com/api/docs", "name": "swagger", "waitMs": 20000, "alt": "Assetilo API Swagger documentation overview", "caption": "Swagger / OpenAPI – a themed reference for every endpoint" },
-    { "capture": "https://assetilo-backend.onrender.com/api/docs", "name": "endpoints", "at": 0.3, "waitMs": 20000, "alt": "Assetilo API endpoint groups in Swagger", "caption": "Endpoint groups – assets, sites, departments and people" },
-    { "capture": "https://assetilo-backend.onrender.com/api/docs", "name": "insight-endpoints", "at": 0.6, "waitMs": 20000, "alt": "Assetilo API insight and agent endpoints in Swagger", "caption": "Insight and agents – the analytics behind the dashboard" }
+    {
+      "capture": "https://assetilo-backend.onrender.com/api/docs",
+      "name": "swagger",
+      "waitMs": 20000,
+      "alt": "Assetilo API Swagger documentation overview",
+      "caption": "The Swagger docs, with steps for signing in and testing the API in the browser"
+    },
+    {
+      "capture": "https://assetilo-backend.onrender.com/api/docs",
+      "name": "endpoints",
+      "at": 0.3,
+      "waitMs": 20000,
+      "alt": "Assetilo API endpoint groups in Swagger",
+      "caption": "Endpoint groups for assets, auth, backups, chat and more"
+    },
+    {
+      "capture": "https://assetilo-backend.onrender.com/api/docs",
+      "name": "insight-endpoints",
+      "at": 0.6,
+      "waitMs": 20000,
+      "alt": "Assetilo API insight and agent endpoints in Swagger",
+      "caption": "More endpoint groups, including insight and the AI agents"
+    }
   ],
   "seo": {
-    "title": "Assetilo API – NestJS Backend",
-    "description": "Case study: the Assetilo API, a NestJS and TypeORM backend with JWT and Google auth, scheduled AI agents, an OpenAI chat assistant and Swagger docs.",
-    "keywords": ["NestJS", "TypeORM", "MySQL", "REST API", "OpenAI", "backend"],
-    "socialTitle": "", "socialDescription": "", "image": "", "imageAlt": "", "index": true, "follow": true
+    "title": "Assetilo API: NestJS Backend | Muhammad Haris",
+    "description": "The NestJS and TypeORM API behind Assetilo: about 168 endpoints, JWT and Google sign-in, scheduled AI agents, an OpenAI chat assistant and Swagger docs.",
+    "keywords": [
+      "NestJS",
+      "TypeORM",
+      "MySQL",
+      "REST API",
+      "OpenAI",
+      "backend"
+    ],
+    "socialTitle": "",
+    "socialDescription": "",
+    "image": "",
+    "imageAlt": "",
+    "index": true,
+    "follow": true
   }
 }

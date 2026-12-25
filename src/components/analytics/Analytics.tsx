@@ -3,6 +3,7 @@
 import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
+import { Tracker } from "./Tracker";
 
 declare global {
   interface Window {
@@ -48,10 +49,12 @@ export function Analytics() {
     };
   }, [isAdmin]);
 
-  if (!measurementId || isAdmin) return null;
+  if (isAdmin) return null;
+  if (!measurementId) return <Tracker />;
 
   return (
     <>
+      <Tracker />
       <Script src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`} strategy="afterInteractive" />
       <Script id="ga-init" strategy="afterInteractive">
         {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config',${JSON.stringify(measurementId)});`}

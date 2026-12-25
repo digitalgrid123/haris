@@ -25,7 +25,7 @@
       "capture": "https://cutecloset.pk/",
       "name": "home",
       "alt": "Cute Closet home page with top sale feeding deals",
-      "caption": "Home – weekly top-sale carousel"
+      "caption": "The home page, with the weekly top-sale carousel"
     },
     {
       "capture": "https://cutecloset.pk/",
@@ -33,24 +33,24 @@
       "text": "New Born Collection",
       "offset": 140,
       "alt": "Cute Closet New Born collection product grid with sale prices",
-      "caption": "New Born collection – age-labelled outfit sets with sale pricing"
+      "caption": "The newborn collection, labelled by age, with sale prices"
     },
     {
       "capture": "https://cutecloset.pk/collections/toys/",
       "name": "toys",
       "alt": "Cute Closet toys collection page",
-      "caption": "Collection page – toys"
+      "caption": "A collection page for toys"
     },
     {
       "capture": "https://cutecloset.pk/products/apple-print-baby-3-complete-outfit-sets-3-colors-shirt-trouser-cap-0-3-months/",
       "name": "product",
       "alt": "Cute Closet product page for an apple print baby outfit set",
-      "caption": "Product page – variants, age range and price in ₨"
+      "caption": "A product page with variants, age range and price in rupees"
     }
   ],
   "seo": {
-    "title": "Cute Closet – Baby & Kids E-commerce Store",
-    "description": "Case study: Cute Closet, a WooCommerce baby and kids store for Pakistan with age-based collections, sale pricing and local checkout.",
+    "title": "Cute Closet: Baby & Kids Store | Muhammad Haris",
+    "description": "Cute Closet is a WooCommerce store for baby and kids' products in Pakistan, with collections by age, clear sale pricing and checkout built for local buyers.",
     "keywords": [
       "Cute Closet",
       "baby store",

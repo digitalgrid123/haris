@@ -1,18 +1,20 @@
 import type { Metadata } from "next";
 import type { HomeContent } from "@/config/home-content";
+import { person } from "@/config/site";
+import { robotsFor, siteName } from "./page-seo";
 
+// The social image comes from app/opengraph-image.tsx, which uses content.seoImage as the portrait.
 export function homeMetadata(content: HomeContent, siteUrl: string, configured: boolean): Metadata {
   const title = content.seoOgTitle || content.seoTitle;
   const description = content.seoOgDescription || content.seoDescription;
   const canonical = content.seoCanonical || `${siteUrl}/`;
-  const image = content.seoImage ? { url: new URL(content.seoImage, siteUrl).href, alt: content.seoImageAlt || content.seoTitle } : undefined;
   return {
     title: { absolute: content.seoTitle },
     description: content.seoDescription,
     keywords: content.seoKeywords.length ? content.seoKeywords : undefined,
     alternates: { canonical },
-    robots: { index: configured && content.seoIndex, follow: configured && content.seoFollow },
-    openGraph: { type: "website", locale: "en_US", url: canonical, siteName: `${content.name} — Portfolio`, title, description, images: image ? [image] : [] },
-    twitter: { card: image ? "summary_large_image" : "summary", title, description, images: image ? [image] : [], ...(content.seoTwitterHandle ? { creator: content.seoTwitterHandle } : {}) },
+    robots: robotsFor(configured && content.seoIndex, configured && content.seoFollow),
+    openGraph: { type: "profile", locale: "en_US", siteName, url: canonical, title, description, firstName: person.fullName.split(" ")[0], lastName: person.fullName.split(" ").slice(1).join(" ") },
+    twitter: { card: "summary_large_image", title, description, ...(content.seoTwitterHandle ? { creator: content.seoTwitterHandle, site: content.seoTwitterHandle } : {}) },
   };
 }

@@ -9,7 +9,7 @@
   "category": "Business Website · Healthcare",
   "group": "Websites",
   "title": "A corporate platform for a pharmaceutical group with four product divisions",
-  "description": "Himont Group has spent 30 years building pharmaceutical, herbal, derma and consumer-health brands in Pakistan, with 230+ products reaching 18,000 pharmacies. The website has to speak to very different audiences at once – doctors and pharmacists, distributors, job seekers and the public – so the work focused on information architecture and a CMS the in-house team can run themselves.",
+  "description": "Himont Group has spent 30 years building pharmaceutical, herbal, derma and consumer-health brands in Pakistan, with 230+ products reaching 18,000 pharmacies. The website has to serve very different audiences at once (doctors and pharmacists, distributors, job seekers and the public), so the work focused on clear information architecture and a CMS the in-house team can run themselves.",
   "tags": [
     "Business Website",
     "Healthcare",
@@ -25,7 +25,7 @@
       "capture": "https://himont.com/",
       "name": "home",
       "alt": "Himont home hero: Innovating for Better Health",
-      "caption": "Home – mission-led hero for a broad audience"
+      "caption": "The home page, with the group's mission up front"
     },
     {
       "capture": "https://himont.com/",
@@ -33,24 +33,24 @@
       "text": "Our Key Therapeutic Areas",
       "offset": 120,
       "alt": "Himont key therapeutic areas with icon grid",
-      "caption": "Therapeutic areas – a quick map for healthcare professionals"
+      "caption": "Therapeutic areas, mapped for healthcare professionals"
     },
     {
       "capture": "https://himont.com/our-products",
       "name": "products",
       "alt": "Himont products page with division listings",
-      "caption": "Products – four divisions, one consistent listing pattern"
+      "caption": "Products from four divisions, all listed the same way"
     },
     {
       "capture": "https://himont.com/csr",
       "name": "csr",
       "alt": "Himont corporate social responsibility page",
-      "caption": "CSR – community programmes managed through the CMS"
+      "caption": "CSR programmes, managed by the team through the CMS"
     }
   ],
   "seo": {
-    "title": "Himont – Pharmaceutical Corporate Website",
-    "description": "Case study: Himont Group's React and Prismic CMS corporate website, structured for healthcare professionals, partners, candidates and the public.",
+    "title": "Himont: Pharma Corporate Website | Muhammad Haris",
+    "description": "Himont Group's corporate website, built with React and Prismic CMS for doctors, pharmacists, distributors, job seekers and the public in Pakistan.",
     "keywords": [
       "Himont",
       "pharmaceutical website",

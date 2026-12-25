@@ -9,7 +9,7 @@
   "category": "E-commerce",
   "group": "Shopify & E-commerce",
   "title": "A Hebrew-first fashion store for modest, maternity and plus-size clothing",
-  "description": "Heylie sells modest women's fashion to shoppers in Israel. The brief was a storefront that feels native in Hebrew, makes a large and varied catalogue easy to browse on a phone, and can grow its range quickly – which is why products are curated and generated through an AI-assisted pipeline instead of being imported one by one.",
+  "description": "Heylie sells modest women's fashion to shoppers in Israel. The brief was a storefront that reads naturally in Hebrew, makes a large catalogue easy to browse on a phone, and can add new ranges quickly. That's why products are generated through an AI-assisted pipeline instead of being added one by one.",
   "tags": [
     "E-commerce",
     "Fashion",
@@ -26,7 +26,7 @@
       "capture": "https://heylie.shop/he",
       "name": "storefront",
       "alt": "Heylie storefront home with the maternity collection carousel",
-      "caption": "Storefront – collection carousel and category navigation"
+      "caption": "The storefront, with a collection carousel and category menu"
     },
     {
       "capture": "https://heylie.shop/he",
@@ -34,24 +34,24 @@
       "text": "What's new",
       "offset": 120,
       "alt": "Heylie What's new product grid",
-      "caption": "What's new – a dense, scannable product grid"
+      "caption": "The \"What's new\" product grid"
     },
     {
       "capture": "https://heylie.shop/he/products/Maternity%20Dresses/107672432",
       "name": "product",
       "alt": "Heylie product detail page for a maternity dress",
-      "caption": "Product page – gallery, price in ₪ and breadcrumbs"
+      "caption": "A product page with gallery, price in shekels and breadcrumbs"
     },
     {
       "capture": "https://heylie.shop/he/about",
       "name": "about",
       "alt": "Heylie about page in Hebrew",
-      "caption": "About – brand story in a right-to-left layout"
+      "caption": "The About page in a right-to-left layout"
     }
   ],
   "seo": {
-    "title": "Heylie – Hebrew-first Fashion E-commerce",
-    "description": "Case study: Heylie, a right-to-left Next.js and Redux store for modest, maternity and plus-size fashion with an AI-assisted catalogue.",
+    "title": "Heylie: Hebrew Fashion E-commerce | Muhammad Haris",
+    "description": "Heylie is a right-to-left Next.js and Redux store for modest, maternity and plus-size fashion in Israel, with an AI-assisted product catalogue.",
     "keywords": [
       "Heylie",
       "e-commerce",

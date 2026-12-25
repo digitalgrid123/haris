@@ -2,6 +2,7 @@ import { PortfolioHome } from "@/components/home/PortfolioHome";
 import { getHomeContent } from "@/server/services/home-content";
 import { homeMetadata } from "@/server/services/home-seo";
 import { site } from "@/config/site";
+import { JsonLd, personId, personNode, webPageNode, websiteNode } from "@/server/seo/structured-data";
 
 export const dynamic = "force-dynamic";
 
@@ -11,10 +12,9 @@ export async function generateMetadata() {
 
 export default async function HomePage() {
   const content = await getHomeContent();
-  const structuredData = { "@context": "https://schema.org", "@type": "ProfilePage", url: content.seoCanonical || `${site.url}/`, name: content.seoTitle, description: content.seoDescription, mainEntity: { "@type": "Person", name: content.name, jobTitle: content.role, url: site.url } };
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
+      <JsonLd nodes={[websiteNode(), personNode(content), webPageNode("ProfilePage", "/", content.seoTitle, content.seoDescription, { mainEntity: { "@id": personId() }, about: { "@id": personId() } })]} />
       <PortfolioHome content={content} />
     </>
   );

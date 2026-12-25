@@ -17,7 +17,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 export async function capture(url, options = {}) { return (await captureMany(url, [{ scroll: options.scroll || 0 }], options))[0]; }
 
 // One page load, several shots: each shot scrolls to { scroll: px }, { at: 0..1 of page height } or { selector: "css" } or { text: "Heading text", offset: 110 } first.
-export async function captureMany(url, shots, { device = "desktop", width, height, waitMs = 8000 } = {}) {
+export async function captureMany(url, shots, { device = "desktop", width, height, waitMs = 8000, cookies = [] } = {}) {
   const chrome = chromePaths.find((p) => existsSync(p));
   if (!chrome) throw Error("No Chrome/Edge found for screenshots. Set CHROME_PATH.");
   const preset = { ...devices[device] || devices.desktop, ...(width ? { width } : {}), ...(height ? { height } : {}) };
@@ -42,6 +42,7 @@ export async function captureMany(url, shots, { device = "desktop", width, heigh
     await send("Emulation.setDeviceMetricsOverride", { width: preset.width, height: preset.height, deviceScaleFactor: preset.deviceScaleFactor, mobile: preset.mobile, screenWidth: preset.width, screenHeight: preset.height });
     if (preset.mobile) await send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 5 });
     if (preset.userAgent) await send("Emulation.setUserAgentOverride", { userAgent: preset.userAgent });
+    if (cookies.length) { await send("Network.enable"); for (const cookie of cookies) await send("Network.setCookie", { url, ...cookie }); }
     await send("Page.navigate", { url });
     await sleep(waitMs);
     const eval_ = (expression) => send("Runtime.evaluate", { expression, awaitPromise: true });

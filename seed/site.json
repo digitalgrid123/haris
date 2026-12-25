@@ -176,10 +176,7 @@
     "set": {
       "name": "Muhammad Haris",
       "role": "Software Engineer",
-      "experience": "4+ Years Experience",
-      "seo": {
-        "description": "Muhammad Haris, Software Engineer in Lahore. Experience at BJS Soft Solutions, M2Logix and Sinecure, plus projects, skills and education."
-      }
+      "experience": "4+ Years Experience"
     },
     "replaceSections": {
       "Work Experience": [
@@ -365,11 +362,40 @@
     "set": {
       "experience": "4+ Years Experience",
       "heroDescription": "Software engineer building SaaS applications, custom websites and full-stack web solutions with React, Next.js and TypeScript.",
-      "seoDescription": "Muhammad Haris, Software Engineer in Lahore, building SaaS applications, custom websites and full-stack web solutions with React.js, Next.js, TypeScript and Node.js.",
-      "coverTitle": "HARRIS"
+      "seoDescription": "Software engineer in Lahore building SaaS products, websites, Shopify stores and Chrome extensions with React, Next.js, TypeScript and Node.js.",
+      "coverTitle": "HARRIS",
+      "seoTitle": "Muhammad Haris — Software Engineer in Lahore",
+      "seoKeywords": [
+        "Muhammad Haris",
+        "software engineer Lahore",
+        "React developer",
+        "Next.js developer",
+        "full-stack developer",
+        "Shopify developer"
+      ],
+      "seoImageAlt": "Muhammad Haris, Software Engineer"
     }
   },
   "workPage": {
     "note": "SaaS products, websites, Shopify and e-commerce stores, and browser extensions. Pick a category to explore."
+  },
+  "seo": {
+    "work": {
+      "title": "Work & Case Studies | Muhammad Haris",
+      "description": "Case studies from my work: SaaS dashboards, company websites, Shopify stores, a Chrome extension and backend APIs, with screenshots and the stack used."
+    },
+    "about": {
+      "title": "About Muhammad Haris | Software Engineer",
+      "description": "I'm Muhammad Haris, a software engineer at BJS Soft Solutions in Lahore. I build with React, Next.js and Node.js, and care about fast, pixel-accurate UI."
+    },
+    "resume": {
+      "title": "Resume | Muhammad Haris, Software Engineer",
+      "description": "Resume of Muhammad Haris: software engineer at BJS Soft Solutions, previously frontend developer at M2Logix and Sinecure. Skills, projects and education."
+    },
+    "photos": {
+      "title": "Photos | Muhammad Haris",
+      "description": "A personal photo gallery from Muhammad Haris, a software engineer in Lahore: places, people and everyday moments worth keeping.",
+      "index": false
+    }
   }
 }

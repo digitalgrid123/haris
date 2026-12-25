@@ -180,20 +180,22 @@ try {
       content.featuredProjects = [...new Set([...ordered, ...current.filter((id) => projectIds.includes(id))])].join(",");
     });
     if (siteSeed.workPage) await patch("work", (content) => { Object.assign(content, siteSeed.workPage); });
+    // Per-page SEO: { "seo": { "work": { "title": ..., "description": ..., "index": true } } } is merged into each page.
+    for (const [key, seo] of Object.entries(siteSeed.seo || {})) await patch(key, (content) => { content.seo = { ...content.seo, ...seo }; });
     if (siteSeed.home) {
       const home = await collection.findOne({ _id: "homepage" });
       const set = {};
       if (Array.isArray(siteSeed.home.featuredProjects)) set.featuredProjects = siteSeed.home.featuredProjects.filter((id) => projectIds.includes(id)).join(",");
       if (typeof siteSeed.home.workDescription === "string") set.workDescription = siteSeed.home.workDescription;
-      for (const [k, v] of Object.entries(siteSeed.home.set || {})) if (typeof v === "string" && k in defaultHomeContent) set[k] = v;
+      for (const [k, v] of Object.entries(siteSeed.home.set || {})) if ((typeof v === "string" || (Array.isArray(v) && v.every((item) => typeof item === "string"))) && k in defaultHomeContent) set[k] = v;
       const merged = { ...defaultHomeContent, ...home?.content, ...set };
       const valid = validateHomeContent(merged, process.env.NEXT_PUBLIC_SITE_URL || "https://harrisdev.site", projectIds);
       if (!valid.ok) throw Error(`home seed is invalid: ${JSON.stringify(valid.errors)}`);
-      if (Object.entries(set).every(([k, v]) => home?.content?.[k] === v)) console.log("homepage: already up to date");
+      if (Object.entries(set).every(([k, v]) => JSON.stringify(home?.content?.[k]) === JSON.stringify(v))) console.log("homepage: already up to date");
       else {
         const result = await collection.updateOne(home ? { _id: "homepage", revision: home.revision } : { _id: "homepage" }, { $set: { ...Object.fromEntries(Object.entries(set).map(([k, v]) => [`content.${k}`, v])), updatedAt: new Date(), updatedBy: "seed" }, $inc: { revision: 1 } }, { upsert: !home });
         if (home && !result.matchedCount) throw Error("Homepage changed during seeding. Run again.");
-        console.log(`homepage: featuring ${set.featuredProjects}`);
+        console.log(`homepage: updated (${Object.keys(set).join(", ")})`);
       }
     }
     if (siteSeed.about) await patch("about", (content) => {

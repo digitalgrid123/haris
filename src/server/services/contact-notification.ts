@@ -34,7 +34,6 @@ export async function notifyNewContact(messageId: string, contact: { name: strin
   const ink = "#16181d";
   const muted = "#6f7380";
   const faint = "#a3a6b0";
-  const rule = "#ebebe8";
   const accent = "#ff5a36";
   const firstName = escapeHtml(contact.name.trim().split(/\s+/)[0] || "them");
   const words = contact.message.trim().split(/\s+/).filter(Boolean).length;

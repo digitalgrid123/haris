@@ -8,8 +8,8 @@
   "codeUrl": "https://github.com/digitalgrid123/creora-portfolio",
   "category": "Landing Page · Creative Portfolio",
   "group": "Websites",
-  "title": "A single-page gallery experience for digital artists, driven by motion",
-  "description": "Creora is a one-page portfolio for a digital art studio. Artists' work is visual, so the page behaves more like a gallery walk than a website: soft painterly gradients, full-bleed artwork, and a motion system that reveals each collection as you scroll – ending in a focused contact section.",
+  "title": "A one-page portfolio for a digital art studio, built around scroll motion",
+  "description": "Creora is a one-page portfolio for a digital art studio. The work is visual, so the page stays out of its way: soft painted gradients, full-width artwork and GSAP animations that bring in each collection as you scroll, ending in a short contact form.",
   "tags": [
     "Landing Page",
     "Creative / Art",
@@ -19,13 +19,13 @@
     "Tailwind CSS"
   ],
   "disciplines": "Creative development · Motion design · Art direction",
-  "detail": "Concept\n\"Art in motion\" – every section should feel like turning to the next piece in an exhibition.\n\nPage journey\n1. Hero – serif wordmark over slowly drifting colour blurs.\n2. Philosophy – the studio's point of view, with a pull quote.\n3. Featured collection – numbered digital series (Ethereal, Fusion and more) shown full-bleed.\n4. Marquee – an infinite text loop that visitors can reverse and speed up or slow down with a tempo control.\n5. Contact – \"Let's Create\", a single-field form with inline validation.\n\nMotion system\nGSAP timelines with scroll-triggered entry animations, IntersectionObserver reveals that never replay or flicker, a custom cursor, and a shake animation that gives clear feedback on invalid input.\n\nStack\nNext.js 15, TypeScript and Tailwind CSS, with GSAP for all animation.",
+  "detail": "Concept\n\"Art in motion\" – every section should feel like turning to the next piece in an exhibition.\n\nHow the page flows\n1. Hero – serif wordmark over slowly drifting colour blurs.\n2. Philosophy – the studio's point of view, with a pull quote.\n3. Featured collection – numbered digital series (Ethereal, Fusion and more) shown full-bleed.\n4. Marquee – an infinite text loop that visitors can reverse and speed up or slow down with a tempo control.\n5. Contact – \"Let's Create\", a single-field form with inline validation.\n\nMotion system\nGSAP timelines with scroll-triggered entry animations, IntersectionObserver reveals that never replay or flicker, a custom cursor, and a shake animation that gives clear feedback on invalid input.\n\nStack\nNext.js 15, TypeScript and Tailwind CSS, with GSAP for all animation.",
   "images": [
     {
       "capture": "https://creora-portfolio.vercel.app/",
       "name": "hero",
       "alt": "Creora hero with serif wordmark and soft colour gradients",
-      "caption": "Hero – wordmark and drifting colour fields"
+      "caption": "The hero, with the wordmark over slowly drifting colour"
     },
     {
       "capture": "https://creora-portfolio.vercel.app/",
@@ -33,14 +33,14 @@
       "text": "Our Philosophy",
       "offset": 120,
       "alt": "Creora philosophy section",
-      "caption": "Philosophy – the studio's point of view"
+      "caption": "The section on the studio's philosophy"
     },
     {
       "capture": "https://creora-portfolio.vercel.app/",
       "name": "collection",
       "at": 0.3,
       "alt": "Creora featured collection with full-bleed artwork",
-      "caption": "Featured collection – full-bleed digital series"
+      "caption": "A featured collection shown full width"
     },
     {
       "capture": "https://creora-portfolio.vercel.app/",
@@ -48,12 +48,12 @@
       "text": "Let's Create",
       "offset": 160,
       "alt": "Creora Let's Create contact section",
-      "caption": "Contact – a focused, single-field enquiry"
+      "caption": "A contact form with a single field"
     }
   ],
   "seo": {
-    "title": "Creora – Motion-led Creative Landing Page",
-    "description": "Case study: Creora, a single-page Next.js 15 and GSAP portfolio that presents digital art like a gallery walk.",
+    "title": "Creora: GSAP Portfolio Landing Page | Muhammad Haris",
+    "description": "Creora is a one-page Next.js 15 and GSAP portfolio for a digital art studio, with full-width artwork and scroll animations for each collection.",
     "keywords": [
       "Creora",
       "landing page",

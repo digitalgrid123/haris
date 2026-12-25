@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 
-export type IconName = "inbox" | "lock" | "check" | "alert" | "home" | "menu" | "collapse" | "shared" | "about" | "resume" | "photos" | "work" | "projects" | "monitoring";
+export type IconName = "inbox" | "lock" | "check" | "alert" | "home" | "menu" | "collapse" | "shared" | "about" | "resume" | "photos" | "work" | "projects" | "monitoring" | "analytics";
 
 export function AdminIcon({ name, size = 20 }: { name: IconName; size?: number }) {
   const paths: Record<IconName, React.ReactNode> = {
@@ -9,6 +9,7 @@ export function AdminIcon({ name, size = 20 }: { name: IconName; size?: number }
     photos: <><rect x="3" y="3" width="18" height="18" rx="3" /><circle cx="8" cy="8" r="1.5" /><path d="m3 17 5-5 4 4 3-3 6 6" /></>,
     work: <><rect x="3" y="7" width="18" height="14" rx="3" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12a22 22 0 0 0 18 0M12 12v3" /></>,
     projects: <><path d="M3 7V5a2 2 0 0 1 2-2h5l3 4h6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7ZM3 8h9" /></>,
+    analytics: <><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></>,
     monitoring: <><rect x="2" y="3" width="20" height="15" rx="3" /><path d="m5 11 3-3 3 6 3-6 2 3h3M8 22h8M12 18v4" /></>,
     shared: <><rect x="3" y="3" width="7" height="7" rx="2" /><rect x="14" y="14" width="7" height="7" rx="2" /><path d="M14 6h3a1 1 0 0 1 1 1v3M6 14v3a1 1 0 0 0 1 1h3" /></>,
     home: <><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z" /></>,

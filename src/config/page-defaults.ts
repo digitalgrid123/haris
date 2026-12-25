@@ -4,7 +4,7 @@ export const pageDefaults = {
   "about": {
     "title": "Hi, I'm Haris!",
     "lead": "I build thoughtful web experiences that feel simple and work well.",
-    "biography": "I'm a software engineer with 5 years of experience. This is my space for the things I build, the problems I work through, and what I learn along the way.",
+    "biography": "I'm Muhammad Haris, a software engineer in Lahore. This is my space for the things I build, the problems I work through, and what I learn along the way.",
     "philosophy": "For me, good software starts with understanding people and turning complex problems into clear, useful experiences. Let's build something worth using.",
     "portrait": "/images/haris-color.webp",
     "portraitAlt": "Haris",
@@ -49,8 +49,8 @@ export const pageDefaults = {
     "listeningTitle": "Listening Today",
     "spotify": "https://open.spotify.com/embed/track/2PGspMqtaZGhs7nFaHolmJ",
     "seo": {
-      "title": "About | Haris",
-      "description": "Meet Haris, a software engineer building thoughtful web experiences for people and businesses.",
+      "title": "About Muhammad Haris | Software Engineer",
+      "description": "I'm Muhammad Haris, a software engineer at BJS Soft Solutions in Lahore. I build with React, Next.js and Node.js, and care about fast, pixel-accurate UI.",
       "keywords": [] as string[],
       "socialTitle": "",
       "socialDescription": "",
@@ -63,7 +63,7 @@ export const pageDefaults = {
   "resume": {
     "name": "Haris",
     "role": "Software Engineer",
-    "experience": "5 Years Experience",
+    "experience": "4+ Years Experience",
     "kicker": "Thoughtful code. Useful experiences.",
     "portrait": "/images/haris-editorial-color-v2.webp",
     "portraitAlt": "Haris",
@@ -74,7 +74,7 @@ export const pageDefaults = {
         "entries": [
           {
             "projectId": "",
-            "date": "5 years of experience",
+            "date": "4+ years of experience",
             "enabled": true,
             "title": "Software Engineer",
             "subtitle": "Professional experience",
@@ -171,8 +171,8 @@ export const pageDefaults = {
       "Economics"
     ],
     "seo": {
-      "title": "Resume | Haris",
-      "description": "Haris ? Software Engineer with 5 years of experience. Experience, projects, and skills.",
+      "title": "Resume | Muhammad Haris, Software Engineer",
+      "description": "Resume of Muhammad Haris: software engineer at BJS Soft Solutions, previously frontend developer at M2Logix and Sinecure. Skills, projects and education.",
       "keywords": [] as string[],
       "socialTitle": "",
       "socialDescription": "",

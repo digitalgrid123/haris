@@ -1,4 +1,5 @@
-import type { NextRequest } from "next/server";
+import { after, type NextRequest } from "next/server";
+import { submitToIndexNow } from "@/server/seo/indexnow";
 import { revalidatePath, revalidateTag } from "next/cache";
 import { getAdminSession } from "@/server/auth/admin";
 import { readAdminBody, sameOrigin, adminResponse } from "@/server/auth/request";
@@ -46,7 +47,7 @@ export async function writeContent(request: NextRequest, scope: "homepage" | "sh
       const updated = await collection.updateOne({ _id: scope, revision }, { $set: { updatedAt, updatedBy: session.username, ...(action === "draft" ? { draft: { content: result.value, updatedAt } } : { content: result.value, publishedAt: updatedAt }) }, ...(action === "publish" ? { $unset: { draft: "" as const } } : {}), $inc: { revision: 1 } });
       if (!updated.matchedCount) return adminResponse("This page was updated elsewhere. Reload the editor before saving again.", 409);
     }
-    if (action === "publish") { revalidateTag("published-home", { expire: 0 }); revalidatePath("/", "layout"); revalidatePath("/sitemap.xml"); }
+    if (action === "publish") { revalidateTag("published-home", { expire: 0 }); revalidatePath("/", "layout"); revalidatePath("/sitemap.xml"); after(() => submitToIndexNow(["/"])); }
     return Response.json({ message: action === "draft" ? "Draft saved. Your live pages have not changed." : scope === "shared" ? "Shared sections published successfully." : "Homepage published successfully.", hasDraft: action === "draft", revision: revision + 1, updatedAt: updatedAt.toISOString(), content: result.value }, { headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
   } catch (error) { reportServerEvent("content_write_failed", scope, error); return adminResponse("Your changes could not be saved. Please try again.", 503); }
 }

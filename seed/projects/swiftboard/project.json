@@ -9,20 +9,53 @@
   "category": "Chrome Extension · Productivity",
   "group": "Browser Extensions",
   "title": "A Chrome side panel that inserts saved snippets, links and media into any web page",
-  "description": "SwiftBoard is a Chrome extension, published on the Chrome Web Store, for people who type the same things all day: support replies, outreach emails, form answers. It opens a side panel next to any page, so users can search their saved snippets and media and insert them straight into the field they are working in, with no copy-paste or tab switching.",
-  "tags": ["Chrome Extension", "Manifest V3", "Side Panel API", "JavaScript", "Productivity", "Content Scripts"],
+  "description": "SwiftBoard is a Chrome extension, published on the Chrome Web Store, for people who type the same things all day: support replies, outreach emails, form answers. It opens a side panel next to any page, so users can search their saved snippets and media and insert them into the field they're working in, without copying, pasting or switching tabs.",
+  "tags": [
+    "Chrome Extension",
+    "Manifest V3",
+    "Side Panel API",
+    "JavaScript",
+    "Productivity",
+    "Content Scripts"
+  ],
   "disciplines": "Browser extension development · Product UI · Cross-site integration",
-  "detail": "Use cases\nCustomer support tickets, repetitive emails, outreach templates and long forms, across Gmail, Google Docs, Sheets, LinkedIn, Notion and other sites.\n\nCore features\n• Side panel with search across saved snippets, links, images, video, audio and documents.\n• Seamless insertion: detects plain inputs, textareas and rich-text editors such as TinyMCE, and inserts formatted content in place.\n• Smart clipboard fallback: when a field cannot accept HTML, the content is copied to the clipboard and the user gets a notification.\n• Customisable keyboard shortcuts to open the panel instantly.\n• Boards for organising snippets, and \"Edit in dashboard\" for longer content.\n• Account sign-in with secure sync across devices.\n\nHow it works\nContent scripts find the focused editable element on the host page, and the side panel talks to them through extension messaging. The extension handles authentication and user content and declares in its Web Store privacy disclosure that this data is not sold or used for unrelated purposes.\n\nRelease\nPublished on the Chrome Web Store as version 1.0.1 (577 KiB), listed under Workflow & Planning.",
+  "detail": "Use cases\nCustomer support tickets, repetitive emails, outreach templates and long forms, across Gmail, Google Docs, Sheets, LinkedIn, Notion and other sites.\n\nCore features\n• Side panel with search across saved snippets, links, images, video, audio and documents.\n• Insertion into any field: detects plain inputs, textareas and rich-text editors such as TinyMCE, and inserts formatted content in place.\n• Smart clipboard fallback: when a field cannot accept HTML, the content is copied to the clipboard and the user gets a notification.\n• Customisable keyboard shortcuts to open the panel instantly.\n• Boards for organising snippets, and \"Edit in dashboard\" for longer content.\n• Account sign-in with secure sync across devices.\n\nHow it works\nContent scripts find the focused editable element on the host page, and the side panel talks to them through extension messaging. The extension handles authentication and user content and declares in its Web Store privacy disclosure that this data is not sold or used for unrelated purposes.\n\nRelease\nPublished on the Chrome Web Store as version 1.0.1 (577 KiB), listed under Workflow & Planning.",
   "images": [
-    { "file": "assets/compose.png", "name": "compose", "alt": "SwiftBoard side panel inserting a saved email template into a Gmail compose window", "caption": "Insert into Gmail – a saved proposal template dropped straight into the email" },
-    { "file": "assets/snippets.png", "name": "snippets", "alt": "SwiftBoard snippet library with search and insert controls", "caption": "Snippet library – search, preview and insert" },
-    { "file": "assets/boards.png", "name": "boards", "alt": "SwiftBoard My Boards view for organising snippets", "caption": "Boards – organise snippets into shared collections" },
-    { "file": "assets/welcome.png", "name": "welcome", "alt": "SwiftBoard welcome and sign-in screen", "caption": "Onboarding – sign in to sync snippets across devices" }
+    {
+      "file": "assets/compose.png",
+      "name": "compose",
+      "alt": "SwiftBoard side panel inserting a saved email template into a Gmail compose window",
+      "caption": "A saved proposal template inserted into a Gmail draft"
+    },
+    {
+      "file": "assets/snippets.png",
+      "name": "snippets",
+      "alt": "SwiftBoard snippet library with search and insert controls",
+      "caption": "The snippet library, with search, preview and insert"
+    },
+    {
+      "file": "assets/boards.png",
+      "name": "boards",
+      "alt": "SwiftBoard My Boards view for organising snippets",
+      "caption": "Boards for grouping snippets into collections"
+    },
+    {
+      "file": "assets/welcome.png",
+      "name": "welcome",
+      "alt": "SwiftBoard welcome and sign-in screen",
+      "caption": "Sign-in, which syncs snippets across devices"
+    }
   ],
   "seo": {
-    "title": "SwiftBoard – Chrome Extension for Snippets",
-    "description": "Case study: SwiftBoard, a Chrome side-panel extension that inserts saved snippets, links and media into any input or rich-text editor.",
-    "keywords": ["SwiftBoard", "Chrome extension", "side panel", "snippet manager", "productivity"],
+    "title": "SwiftBoard: Chrome Snippet Extension | Muhammad Haris",
+    "description": "SwiftBoard is a Chrome extension with a side panel that inserts saved snippets, links and media into any text field or rich-text editor.",
+    "keywords": [
+      "SwiftBoard",
+      "Chrome extension",
+      "side panel",
+      "snippet manager",
+      "productivity"
+    ],
     "socialTitle": "",
     "socialDescription": "",
     "image": "",

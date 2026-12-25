@@ -4,6 +4,8 @@ import { isDatabaseConfigured } from "@/server/db/mongodb";
 import { saveContact } from "@/server/services/contact";
 import { validateContact } from "@/server/services/contact-validation";
 import { notifyNewContact } from "@/server/services/contact-notification";
+import { withinLimit } from "@/server/security/rate-limit";
+import { clientIp } from "@/server/security/agents";
 
 export const runtime = "nodejs";
 const maxBytes = 32768;
@@ -47,6 +49,8 @@ export async function POST(request: NextRequest) {
   if (result.value.website) return respond("Thank you for your message.", 202);
   if (!isDatabaseConfigured()) return respond("Messages are temporarily unavailable. Please try again later.", 503);
   try {
+    // Per-IP limit on top of the per-email limit in saveContact, so one machine cannot spam with many addresses.
+    if (!(await withinLimit("contact-ip", clientIp(request.headers), 5, 3600))) return respond("You've sent several messages. Please try again in an hour.", 429, { "Retry-After": "3600" });
     const saved = await saveContact(result.value);
     if (!saved.saved) return respond("You've sent several messages. Please try again in an hour.", 429, { "Retry-After": "3600" });
     after(async () => {

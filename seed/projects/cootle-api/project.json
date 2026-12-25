@@ -26,7 +26,7 @@
       "capture": "https://cootle-backend.onrender.com/portal/swagger/",
       "name": "swagger",
       "alt": "Cootle API Swagger documentation overview",
-      "caption": "Swagger / OpenAPI – interactive documentation for every endpoint",
+      "caption": "Swagger docs for the whole API, generated with drf-yasg",
       "waitMs": 20000
     },
     {
@@ -35,7 +35,7 @@
       "text": "insights",
       "offset": 40,
       "alt": "Cootle API insights endpoints in Swagger",
-      "caption": "Insights endpoints – the analytics behind the dashboard",
+      "caption": "The insights endpoints that feed the analytics dashboard",
       "waitMs": 20000
     },
     {
@@ -44,7 +44,7 @@
       "text": "project-effort",
       "offset": 40,
       "alt": "Cootle API project effort endpoints in Swagger",
-      "caption": "Project and effort endpoints – CRUD plus value-status review",
+      "caption": "Project and effort endpoints, including the value-status review",
       "waitMs": 20000
     },
     {
@@ -53,13 +53,13 @@
       "text": "token",
       "offset": 40,
       "alt": "Cootle API JWT token endpoints in Swagger",
-      "caption": "Auth – JWT access and refresh tokens",
+      "caption": "JWT access and refresh token endpoints",
       "waitMs": 20000
     }
   ],
   "seo": {
-    "title": "Cootle API – Django REST Backend",
-    "description": "Case study: the Cootle API, a multi-tenant Django REST Framework backend with JWT auth, WebSocket invitations, analytics endpoints and Swagger docs.",
+    "title": "Cootle API: Django REST Backend | Muhammad Haris",
+    "description": "The Django REST Framework API behind Cootle: 70+ endpoints, multi-company workspaces, JWT auth, WebSocket invitations and Swagger docs, deployed on Render.",
     "keywords": [
       "Django",
       "Django REST Framework",

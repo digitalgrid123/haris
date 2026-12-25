@@ -9,7 +9,7 @@
   "category": "Agency Website · Lead Generation",
   "group": "Websites",
   "title": "A creative-studio website built to turn visitors into booked discovery calls",
-  "description": "Harrive is a studio that does design, development and marketing under one roof. Its website does one job: get a founder from \"who are these people?\" to a booked call. It moves visitors through proof, services and featured projects, then ends in an embedded scheduler, so booking never leaves the page.",
+  "description": "Harrive is a studio offering design, development and marketing. The website is built to get a founder from a first visit to a booked call: it walks through proof, services and featured projects, then ends with a scheduler embedded on the page.",
   "tags": [
     "Agency",
     "Lead Generation",
@@ -19,13 +19,13 @@
     "Booking Flow"
   ],
   "disciplines": "Conversion-focused UI · Frontend development · Service architecture",
-  "detail": "Conversion path\n1. Hero – a bold \"HARRIVE\" wordmark with \"Book a call\" and \"Get Free Audit\" calls to action.\n2. Social proof – headline figures, client logos and a review carousel.\n3. Services – four service cards (UX/UI Design, Web Development, Digital Marketing, Graphic Designing), each listing what is included.\n4. Featured projects – Digi Road, Pai, SFS and Dash Board, each tagged with the disciplines involved.\n5. FAQ – answers on services, timelines, pricing, support and brand guidelines, written to remove last-minute doubts.\n6. Booking – an in-page scheduler for a 30-minute call, with a month view, time slots, 12h/24h toggle and time zone.\n\nPage structure\nA single long-form landing page with anchored navigation for Home, Services, Case Studies and FAQ, plus a persistent \"Get Free Audit\" button.\n\nBuild\nNext.js with optimised next/image logos and imagery, self-hosted SF Pro Display typography, and Lenis smooth scrolling for a premium, unhurried feel.",
+  "detail": "Conversion path\n1. Hero – a large \"HARRIVE\" wordmark with \"Book a call\" and \"Get Free Audit\" calls to action.\n2. Social proof – headline figures, client logos and a review carousel.\n3. Services – four service cards (UX/UI Design, Web Development, Digital Marketing, Graphic Designing), each listing what is included.\n4. Featured projects – Digi Road, Pai, SFS and Dash Board, each tagged with the disciplines involved.\n5. FAQ – answers on services, timelines, pricing, support and brand guidelines, written to remove last-minute doubts.\n6. Booking – an in-page scheduler for a 30-minute call, with a month view, time slots, 12h/24h toggle and time zone.\n\nPage structure\nA single long-form landing page with anchored navigation for Home, Services, Case Studies and FAQ, plus a persistent \"Get Free Audit\" button.\n\nBuild\nNext.js with optimised next/image logos and imagery, self-hosted SF Pro Display typography, and Lenis for smooth scrolling.",
   "images": [
     {
       "capture": "https://creative-studio-portfolio-one.vercel.app/",
       "name": "home",
       "alt": "Harrive home hero with the HARRIVE wordmark and call-to-action buttons",
-      "caption": "Hero – a single, confident promise with two calls to action"
+      "caption": "The hero, with two calls to action"
     },
     {
       "capture": "https://creative-studio-portfolio-one.vercel.app/",
@@ -33,7 +33,7 @@
       "text": "Expert Solutions",
       "offset": 140,
       "alt": "Harrive services section with UX/UI, web development, marketing and graphic design cards",
-      "caption": "Services – four offers with what each one includes"
+      "caption": "Four service cards, each listing what's included"
     },
     {
       "capture": "https://creative-studio-portfolio-one.vercel.app/",
@@ -41,7 +41,7 @@
       "text": "Our Featured",
       "offset": 120,
       "alt": "Harrive featured projects section with Digi Road, Pai, SFS and Dash Board",
-      "caption": "Featured projects – each tagged with the disciplines involved"
+      "caption": "Featured projects, tagged with the disciplines involved"
     },
     {
       "capture": "https://creative-studio-portfolio-one.vercel.app/",
@@ -49,12 +49,12 @@
       "text": "Ready to Start",
       "offset": 120,
       "alt": "Harrive booking section with an embedded call scheduler",
-      "caption": "Booking – schedule a discovery call without leaving the page"
+      "caption": "A discovery call can be booked without leaving the page"
     }
   ],
   "seo": {
-    "title": "Harrive – Creative Studio Website",
-    "description": "Case study: Harrive, a Next.js creative-studio landing page that moves visitors through proof, services and featured projects to an in-page call booking.",
+    "title": "Harrive: Creative Studio Website | Muhammad Haris",
+    "description": "Harrive is a Next.js landing page for a creative studio that leads visitors through services and featured projects to a call booked on the page.",
     "keywords": [
       "Harrive",
       "agency website",

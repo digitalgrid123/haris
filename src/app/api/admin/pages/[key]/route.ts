@@ -1,4 +1,4 @@
-import type { NextRequest } from "next/server";
+import { after, type NextRequest } from "next/server";
 import { revalidatePath, revalidateTag } from "next/cache";
 import { isPageKey, pageDefaults, validatePageContent, type PageContent } from "@/config/page-cms";
 import { referencesProject } from "@/config/project-references";
@@ -7,6 +7,8 @@ import { adminResponse, readAdminBody, sameOrigin } from "@/server/auth/request"
 import { getDatabase } from "@/server/db/mongodb";
 import { readPageDocument, type PageDocument } from "@/server/services/page-content";
 import { reportServerEvent } from "@/server/monitoring";
+import { submitToIndexNow } from "@/server/seo/indexnow";
+import { projectPath } from "@/config/project-pages";
 
 export const runtime = "nodejs";
 export async function PUT(request: NextRequest, { params }: { params: Promise<{ key: string }> }) {
@@ -50,6 +52,8 @@ export async function PUT(request: NextRequest, { params }: { params: Promise<{ 
       }
       revalidatePath("/", "layout");
       revalidatePath("/sitemap.xml");
+      const changed = key === "projects" ? ["/", "/work", ...(result.value as PageContent<"projects">).items.filter((item) => item.enabled !== false && item.seo.index).map((item) => projectPath(item))] : [key === "photos" && !(result.value as PageContent<"photos">).seo.index ? "" : `/${key}`].filter(Boolean);
+      after(() => submitToIndexNow(changed));
     }
     return Response.json({ message: publish ? "Published successfully." : "Draft saved. Public pages are unchanged.", revision: revision + 1, hasDraft: !publish, content: result.value }, { headers: { "Cache-Control": "no-store" } });
   } catch (error) { reportServerEvent("content_write_failed", key, error); return adminResponse("Could not save. Your changes are still in the editor.", 503); }

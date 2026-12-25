@@ -29,3 +29,14 @@ export const getPageContent = cache(async <K extends PageKey>(key: K): Promise<P
     throw error;
   }
 });
+
+/** When each content document was last published (used for sitemap lastmod and structured-data freshness). */
+export const getContentDates = cache(unstable_cache(
+  async (): Promise<Record<string, string>> => {
+    if (!isDatabaseConfigured()) return {};
+    const documents = await (await getDatabase()).collection<{ _id: string; updatedAt?: Date; publishedAt?: Date }>("site_content").find({}, { projection: { updatedAt: 1, publishedAt: 1 } }).toArray();
+    return Object.fromEntries(documents.map((document) => [document._id, (document.publishedAt || document.updatedAt || new Date(0)).toISOString()]));
+  },
+  ["content-dates-v1"],
+  { revalidate: 300, tags: ["published-home", "published-page:projects", "published-page:work", "published-page:about", "published-page:resume", "published-page:photos"] },
+));

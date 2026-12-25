@@ -8,8 +8,8 @@
   "codeUrl": "https://github.com/digitalgrid123/nexoria",
   "category": "Agency Website",
   "group": "Websites",
-  "title": "A studio website that sells craft through case studies, not slogans",
-  "description": "Nexoria is a concept website for a small San Francisco digital studio. Agencies win work by showing how they think, so the site is structured around case studies, a visible process and the people behind the work – built in Vue 3 with restrained motion that supports the content instead of competing with it.",
+  "title": "A concept website for a design studio, built around its case studies",
+  "description": "Nexoria is a concept website for a small digital studio in San Francisco. Agencies win work by showing how they think, so the site is organised around case studies, the process and the team. It's built in Vue 3, with light motion that stays behind the content.",
   "tags": [
     "Agency",
     "Studio Website",
@@ -26,7 +26,7 @@
       "capture": "https://nexoria-delta.vercel.app/",
       "name": "home",
       "alt": "Nexoria home hero with geometric illustration and studio figures",
-      "caption": "Home – editorial hero and studio figures"
+      "caption": "The home page, with an editorial hero and studio figures"
     },
     {
       "capture": "https://nexoria-delta.vercel.app/",
@@ -34,7 +34,7 @@
       "text": "Featured work",
       "offset": 110,
       "alt": "Nexoria featured work section with case-study cards",
-      "caption": "Featured work – case studies across digital, brand and print"
+      "caption": "Featured work across digital, brand and print"
     },
     {
       "capture": "https://nexoria-delta.vercel.app/",
@@ -42,7 +42,7 @@
       "text": "12 people",
       "offset": 220,
       "alt": "Nexoria studio section introducing the team",
-      "caption": "Studio – a small team presented by role and background"
+      "caption": "The studio page, introducing each team member by role"
     },
     {
       "capture": "https://nexoria-delta.vercel.app/",
@@ -50,12 +50,12 @@
       "text": "Kind words",
       "offset": 160,
       "alt": "Nexoria client testimonials slider",
-      "caption": "Testimonials – a Swiper slider of client quotes"
+      "caption": "Client quotes in a Swiper slider"
     }
   ],
   "seo": {
-    "title": "Nexoria – Vue 3 Agency Website",
-    "description": "Case study: Nexoria, a Vue 3, GSAP and Lenis website for a digital design studio, structured around case studies, team and testimonials.",
+    "title": "Nexoria: Vue 3 Agency Website | Muhammad Haris",
+    "description": "Nexoria is a concept agency website built with Vue 3, GSAP and Lenis, organised around case studies, the studio's process, its team and testimonials.",
     "keywords": [
       "Nexoria",
       "agency website",

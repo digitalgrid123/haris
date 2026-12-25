@@ -13,6 +13,8 @@ import {
   readAdminBody,
   sameOrigin,
 } from "@/server/auth/request";
+import { withinLimit } from "@/server/security/rate-limit";
+import { clientIp } from "@/server/security/agents";
 
 export const runtime = "nodejs";
 
@@ -33,7 +35,7 @@ export async function POST(request: NextRequest) {
   )
     return adminResponse("Enter your username and password.", 400);
   try {
-    if (!(await allowLogin(input.username.trim())))
+    if (!(await withinLimit("login-ip", clientIp(request.headers), 10, 900)) || !(await allowLogin(input.username.trim())))
       return adminResponse("Too many attempts. Try again in 15 minutes.", 429);
     const passwordMatches = await verifyPassword(
       input.password,

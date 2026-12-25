@@ -9,7 +9,7 @@
   "category": "SaaS · Product Team Workload",
   "group": "Web Apps & SaaS",
   "title": "A workload platform that ties every design task to a business outcome",
-  "description": "Product designers often hear vague feedback like \"make it better\", and leadership rarely sees what design work actually contributes. Cootle fixes both. Teams define product outcomes, map design efforts to business objectives, document each effort's result, and watch an Insights dashboard show where design creates value.",
+  "description": "Product designers often get vague feedback like \"make it better\", and leadership rarely sees what design work contributes. Cootle gives both sides the same picture: teams set product outcomes, link each design effort to a business objective, record the result, and see in an Insights dashboard where design adds value.",
   "tags": [
     "SaaS",
     "Multi-tenant",
@@ -26,30 +26,30 @@
       "file": "assets/insight.webp",
       "name": "insights",
       "alt": "Cootle Insights dashboard with value proportion, design effort focus and business objective charts",
-      "caption": "Insights – where design effort creates value, by quarter"
+      "caption": "The Insights dashboard, showing where design effort paid off each quarter"
     },
     {
       "file": "assets/mapping.webp",
       "name": "value-mapping",
       "alt": "Cootle Value Mapping linking design efforts to the revenue growth objective",
-      "caption": "Value Mapping – design efforts mapped to business objectives"
+      "caption": "Value mapping links each design effort to a business objective"
     },
     {
       "file": "assets/project.webp",
       "name": "purpose",
       "alt": "Cootle project purpose card with desired outcomes and design efforts",
-      "caption": "Purpose – every project starts with a problem and desired outcomes"
+      "caption": "Every project starts with the problem and the outcomes the team wants"
     },
     {
       "file": "assets/documentation.webp",
       "name": "efforts",
       "alt": "Cootle effort documentation with outcome, purpose, links and value status",
-      "caption": "Effort documentation – outcomes logged and value reviewed"
+      "caption": "Finished efforts are written up and reviewed for the value they delivered"
     }
   ],
   "seo": {
-    "title": "Cootle – Design Workload & Value SaaS",
-    "description": "Case study: Cootle, a multi-tenant SaaS that maps design efforts to business objectives and visualises design impact in an insights dashboard.",
+    "title": "Cootle: Design Workload SaaS | Muhammad Haris",
+    "description": "Cootle is a multi-tenant SaaS built with Next.js and Django that links design work to business goals and shows its impact in an insights dashboard.",
     "keywords": [
       "Cootle",
       "SaaS",

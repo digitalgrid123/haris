@@ -10,6 +10,7 @@ export function AdminNavigation({ id, onNavigate }: { id?: string; onNavigate?: 
   if (pathname === "/admin/login") return null;
   const links: { href: string; label: string; icon: IconName }[] = [
     { href: "/admin", label: "Inbox", icon: "inbox" },
+    { href: "/admin/analytics", label: "Analytics", icon: "analytics" },
     { href: "/admin/homepage", label: "Homepage & SEO", icon: "home" },
     { href: "/admin/shared", label: "Shared sections", icon: "shared" },
     { href: "/admin/pages/about", label: "About", icon: "about" },

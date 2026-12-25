@@ -40,6 +40,8 @@ export const getHomeContent = cache(async () => {
   try { return await readPublishedHome(); }
   catch (error) {
     reportServerEvent("homepage_fallback", "homepage", error);
-    return { ...defaultHomeContent, seoIndex: false, seoFollow: false };
+    // Keep the page indexable: the defaults are real profile content, and a noindex served during a short
+    // database outage can drop the homepage from search results for days.
+    return { ...defaultHomeContent };
   }
 });

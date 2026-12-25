@@ -8,9 +8,23 @@ export const site = {
   name: "Haris",
   brand: "haris.",
   role: "Software Engineer",
-  experienceLabel: "5 Years Experience",
-  description: "Haris — Software Engineer. A place for the things I build and what I learn along the way.",
+  experienceLabel: "4+ Years Experience",
+  description: "Muhammad Haris, Software Engineer in Lahore, building SaaS applications, custom websites and full-stack web solutions with React.js, Next.js, TypeScript and Node.js.",
   url: url.origin,
   isConfigured: !["example.com", "localhost", "127.0.0.1", "[::1]"].includes(url.hostname),
-  socialProfiles: {},
+} as const;
+
+/** Facts used for search-engine structured data and social cards. Keep in step with the resume. */
+export const person = {
+  fullName: "Muhammad Haris",
+  alternateName: "Haris",
+  jobTitle: "Software Engineer",
+  worksFor: "BJS Soft Solutions",
+  locality: "Lahore",
+  region: "Punjab",
+  country: "PK",
+  countryName: "Pakistan",
+  alumniOf: "University of the Punjab",
+  image: "/images/haris-editorial-color-v2.webp",
+  knowsAbout: ["React", "Next.js", "TypeScript", "Node.js", "Shopify", "NestJS", "Django", "GSAP", "Framer Motion", "MongoDB", "Chrome Extensions"],
 } as const;
