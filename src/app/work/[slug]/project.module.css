@@ -45,10 +45,11 @@
   .gallery { padding-inline: 12px; }
   .referenceHero { display: none; }
 }
-@media (max-width: 24rem) { .facts { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 24rem) { .summary { padding-inline: 16px; } .facts { grid-template-columns: minmax(0, 1fr); } }
 .detail { white-space: pre-line; }
 .links { display: flex; flex-wrap: wrap; gap: 12px; margin-block-start: 20px; }
 .primaryLink, .secondaryLink { display: inline-flex; align-items: center; min-block-size: 46px; padding: 12px 20px; border-radius: 999px; font-size: 15px; text-decoration: none; transition: opacity .2s ease, border-color .2s ease; }
+@media (max-width: 40rem) { .links { flex-wrap: nowrap; gap: 8px; } .links > a { flex: 1 1 auto; justify-content: center; padding: 12px clamp(4px, 3vw, 20px); font-size: clamp(13px, 3.8vw, 15px); white-space: nowrap; } }
 .primaryLink { background: var(--navigation-foreground); color: #fff; }
 .secondaryLink { border: 1px solid var(--border); color: var(--navigation-foreground); background: var(--surface); }
 .primaryLink:hover { opacity: .85; } .secondaryLink:hover { border-color: var(--accent); }
