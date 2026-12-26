@@ -16,6 +16,8 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // 90 keeps small interface text legible in project screenshots; everything else uses the default 75.
+  images: { qualities: [75, 90] },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

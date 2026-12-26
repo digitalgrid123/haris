@@ -77,7 +77,9 @@
 .arrow {
   display: block;
   overflow: visible;
-  inline-size: 100%;
+  /* Fill the row without the SVG's default 300px width stretching the composition on phones. */
+  inline-size: 0;
+  min-inline-size: 100%;
   aspect-ratio: 420 / 32;
 }
 
@@ -136,6 +138,19 @@ a.scrollCue:focus-visible .scrollArrow {
   25% { opacity: 1; }
   70% { opacity: 1; transform: translateY(8px); }
   100% { opacity: 0; transform: translateY(12px); }
+}
+
+@media (max-width: 30rem) {
+  .title {
+    font-size: 21vw;
+  }
+
+  /* Crop the line instead of scaling it down, so the stroke and arrowhead stay visible. */
+  .arrow {
+    overflow: hidden;
+    block-size: 1.125rem;
+    aspect-ratio: auto;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

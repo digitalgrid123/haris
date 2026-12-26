@@ -44,7 +44,7 @@ export function PhotoGallery({ photos }: { photos: PortfolioPhoto[] }) {
       <span className={emptyStyles.emptyBadge}><i aria-hidden="true" /> A collection in the making</span>
       <h2 id="gallery-empty-title">New moments are on the way<span>.</span></h2>
       <p>This space will hold moments, places, and little things worth noticing. No photos have been published yet.</p>
-      <div className={emptyStyles.emptyActions}><Link href="/#contact">Let?s talk <Arrow direction="up-right" /></Link><Link href="/about">A little about me <Arrow /></Link></div>
+      <div className={emptyStyles.emptyActions}><Link href="/#contact">Let’s talk <Arrow direction="up-right" /></Link><Link href="/about">A little about me <Arrow /></Link></div>
     </div>
   </section>;
 

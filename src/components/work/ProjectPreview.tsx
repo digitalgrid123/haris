@@ -10,7 +10,7 @@ export function ProjectPreview({ project }: { project: WorkProject & { images?: 
   const shot = project.images?.find(image => image.src);
   if (shot) return (
     <div className={`${styles.preview} ${styles.shotPreview}`} data-project={project.id}>
-      <div className={styles.shotFrame}><Image src={shot.src} alt={shot.alt || `${project.name} screenshot`} fill sizes="(max-width: 900px) 100vw, 60vw" className={styles.shotImage} /></div>
+      <div className={styles.shotFrame}><Image src={shot.src} alt={shot.alt || `${project.name} screenshot`} fill quality={90} sizes="(max-width: 992px) 100vw, 60vw" className={styles.shotImage} /></div>
     </div>
   );
   return (

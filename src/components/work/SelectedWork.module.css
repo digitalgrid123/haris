@@ -640,6 +640,11 @@
 .preview.shotPreview { background: linear-gradient(135deg, light-dark(#c4d9f0, #29415b), light-dark(#a6bdd8, #bcd4ef)); }
 .shotFrame { position: relative; flex: 1; min-block-size: 464px; overflow: hidden; border: 1px solid color-mix(in srgb, var(--border) 80%, transparent); border-end-end-radius: 0; border-start-start-radius: 14px; background: #fff; box-shadow: 0 12px 40px rgb(15 23 42 / 0.18); }
 .shotImage { object-fit: cover; object-position: top left; }
+/* Stacked cards: show the whole screenshot at its own shape instead of an enlarged corner of it. */
+@media (max-width: 61.99rem) {
+  .preview.shotPreview { aspect-ratio: auto; padding: clamp(10px, 3vw, 24px); }
+  .shotFrame { flex: none; inline-size: 100%; min-block-size: 0; aspect-ratio: 16 / 10; border-radius: 10px; }
+}
 .projectLogo { display: inline-flex; align-items: center; }
 .projectLogo img { display: block; block-size: 36px; inline-size: auto; max-inline-size: 180px; object-fit: contain; }
 .cardActions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
@@ -659,4 +664,4 @@
 .filterTab[aria-selected="true"] { background: var(--navigation-foreground); color: #fff; }
 .filterTab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .filterCount { display: inline-grid; place-items: center; min-inline-size: 22px; block-size: 22px; padding: 0 6px; border-radius: 999px; background: color-mix(in srgb, currentColor 14%, transparent); font-size: 12px; }
-@media (max-width: 640px) { .filter { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; border-radius: 16px; scrollbar-width: none; } .filterTab { flex: none; } }
+@media (max-width: 61.99rem) { .filter { padding: 0; border: 0; border-radius: 0; background: none; } .filterTab { gap: 6px; padding: 8px 12px; border: 1px solid var(--border); background: var(--surface); font-size: 14px; } }

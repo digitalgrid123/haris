@@ -116,7 +116,7 @@ export function OpeningCover({ title = "HARRIS", year = "2026", loading = false 
           </svg>
         </div>
         <div className={styles.yearRow}>
-          <svg className={styles.arrow} aria-hidden="true" viewBox="0 0 420 32" preserveAspectRatio="xMinYMid meet" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+          <svg className={styles.arrow} aria-hidden="true" viewBox="0 0 420 32" preserveAspectRatio="xMaxYMid slice" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
             <path pathLength={1} d="M3 16.5c112-1 249 .8 408-.5" />
             <path pathLength={1} d="m401 6 11 10-11 10" />
           </svg>

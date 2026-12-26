@@ -13,7 +13,7 @@
 .scope li:nth-child(2n) { background: light-dark(#efccff, #492f54); }
 .scope li:nth-child(3n) { background: light-dark(#d6faff, #012b30); }
 .hero { position: relative; padding: 24px 12px; margin-block-start: 40px; border-block-end: 1px solid var(--border); }
-.gallery { position: relative; isolation: isolate; padding: 40px calc(8.333333% + 12px) 0; background: var(--surface); }
+.gallery { position: relative; display: flow-root; isolation: isolate; padding: 40px calc(8.333333% + 12px) 0; background: var(--surface); }
 .gallery::before {
   content: "";
   position: absolute;
@@ -45,6 +45,7 @@
   .gallery { padding-inline: 12px; }
   .referenceHero { display: none; }
 }
+@media (max-width: 24rem) { .facts { grid-template-columns: minmax(0, 1fr); } }
 .detail { white-space: pre-line; }
 .links { display: flex; flex-wrap: wrap; gap: 12px; margin-block-start: 20px; }
 .primaryLink, .secondaryLink { display: inline-flex; align-items: center; min-block-size: 46px; padding: 12px 20px; border-radius: 999px; font-size: 15px; text-decoration: none; transition: opacity .2s ease, border-color .2s ease; }

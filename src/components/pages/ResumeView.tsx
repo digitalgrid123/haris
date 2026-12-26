@@ -32,7 +32,7 @@ export async function ResumeView({ content }: { content: PageContent<"resume"> }
               <section className={styles.panel} aria-label={section.title}>
                 <h2>{section.title}</h2>
                 {visibleEntries(section).map((entry) => (
-                  <div className={styles.row} key={entry.title}>
+                  <div className={styles.row} key={`${entry.title}-${entry.date}-${entry.subtitle}`}>
                     <p className={styles.date}>{entry.date}</p>
                     <div className={styles.body}>
                       <h3>{entry.title}</h3>

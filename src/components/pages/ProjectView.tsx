@@ -39,7 +39,7 @@ export function ProjectView({project}: {project: Awaited<ReturnType<typeof getPu
           {isReferenceStudy ? <>
             {referenceScreens.map((screen) => <figure key={screen.file}><ReferenceEmailScreen file={screen.file} alt={screen.alt} /><figcaption>{screen.caption}</figcaption></figure>)}
             <p className={styles.attribution}>Reference interface study: XEmailAudit artwork from <a href="https://www.aurangg.com/work/xemaildomain" target="_blank" rel="noreferrer">Aurangg</a>.</p>
-          </> : hasShots ? project.images.slice(1).map((image, index) => <figure key={index}><Image src={image.src} alt={image.alt} width={1600} height={1000} sizes="(max-width: 900px) 100vw, 80vw" style={{ width: "100%", height: "auto", borderRadius: 16, border: "1px solid var(--border)" }} /><figcaption>{image.caption}</figcaption></figure>) : <figure>{fallback}<figcaption>{project.name}</figcaption></figure>}
+          </> : hasShots ? project.images.slice(1).map((image, index) => <figure key={index}><Image src={image.src} alt={image.alt} width={1600} height={1000} quality={90} sizes="(max-width: 900px) 100vw, 80vw" style={{ width: "100%", height: "auto", borderRadius: 16, border: "1px solid var(--border)" }} /><figcaption>{image.caption}</figcaption></figure>) : <figure>{fallback}<figcaption>{project.name}</figcaption></figure>}
         </section>
       </main>
       <Footer />

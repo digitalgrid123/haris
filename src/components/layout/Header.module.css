@@ -144,6 +144,24 @@
   opacity: 0;
 }
 
+/* Tablets: tighten the bar so every item, including the contact button, stays on screen. */
+@media (min-width: 40.01rem) and (max-width: 56rem) {
+  .list {
+    gap: var(--spacing);
+  }
+
+  .item {
+    padding-inline: calc(var(--spacing) * 2);
+    font-size: 1rem;
+  }
+
+  .contact {
+    padding-inline: calc(var(--spacing) * 3);
+    font-size: var(--text-small);
+    white-space: nowrap;
+  }
+}
+
 @media (max-width: 40rem) {
   .navigation {
     inline-size: 100%;
