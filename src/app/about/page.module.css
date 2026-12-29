@@ -38,6 +38,8 @@
   letter-spacing: -0.025em;
 }
 
+.copy p { white-space: pre-line; }
+
 .copy p + p {
   margin-block-start: 0.875rem;
 }
@@ -134,7 +136,12 @@
 
 @media (max-width: 40rem) {
   .intro { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
-  .portrait { inline-size: 11.25rem; justify-self: center; }
+  /* Photo leads the card at full width, then the introduction. */
+  .intro { padding: 0.75rem 0.75rem 1.75rem; }
+  .copy { padding-inline: 0.75rem; }
+  .copy h1 { margin-block-end: 1rem; }
+  .copy h1 + p { color: var(--navigation-foreground); font-size: 1.125rem; font-weight: 500; }
+  .portrait { order: -1; aspect-ratio: 1 / 1.05; border-radius: 1.375rem; }
   .grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
   .card { min-block-size: 8.125rem; }
 }

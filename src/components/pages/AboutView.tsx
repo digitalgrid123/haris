@@ -22,7 +22,7 @@ export function AboutView({ content }: { content: PageContent<"about"> }) {
               <p>{content.biography}</p>
               <p>{content.philosophy}</p>
             </div>
-            {content.portrait && <Image className={styles.portrait} src={content.portrait} alt={content.portraitAlt} width={240} height={320} sizes="(max-width: 640px) 180px, 240px" loading="eager" />}
+            {content.portrait && <Image className={styles.portrait} src={content.portrait} alt={content.portraitAlt} width={240} height={320} sizes="(max-width: 640px) 90vw, 240px" loading="eager" />}
           </div>
         </section>
         <section className={styles.details} aria-label="A little more about my work">
