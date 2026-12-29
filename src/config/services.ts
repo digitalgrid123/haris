@@ -16,8 +16,12 @@ export type Service = {
   faq: { question: string; answer: string }[];
 };
 
-const location = { question: "Where are you based, and do you work remotely?", answer: "I am based in Lahore, Pakistan, and work with clients in Pakistan and remotely." };
-const start = { question: "How do we start a project?", answer: "Send a short message through the contact form with what you want to build, any designs or links you have and your ideal timeline. We agree the scope and price before work begins." };
+/** Asked about every service; shown after the questions specific to each one. */
+export const commonFaq: Service["faq"] = [
+  { question: "How much does a project cost?", answer: "It depends on the size of the work, so I price each project after hearing what you need. We agree the price before any work begins." },
+  { question: "How long will it take?", answer: "A few changes to an existing site take far less time than a full build. Once I know the scope, we agree a timeline with you before I start." },
+  { question: "Can you help after launch?", answer: "Yes. Fixes, updates and new features after launch can be part of the plan or a separate piece of work." },
+];
 
 export const services: Service[] = [
   {
@@ -40,7 +44,11 @@ export const services: Service[] = [
       { href: "/work/lpgsundries", name: "LPG Sundries", note: "A customised Shopify Horizon store built around a hoodie and jogger bundle offer.", image: "/images/projects/lpgsundries/weights.webp" },
       { href: "/work/cutecloset", name: "Cute Closet", note: "A WooCommerce baby store for Pakistan with rupee pricing and WhatsApp ordering.", image: "/images/projects/cutecloset/home.webp" },
     ],
-    faq: [{ question: "Can you work on my existing Shopify store?", answer: "Yes. I can change an existing theme, add sections or offers and tidy up product and collection pages." }, location, start],
+    faq: [
+      { question: "Can you work on my existing Shopify store?", answer: "Yes. I can change your current theme, add sections or offers and tidy up product and collection pages." },
+      { question: "Should I choose Shopify or WooCommerce?", answer: "Shopify is simpler to run because hosting and checkout are included. WooCommerce suits you if you already use WordPress or want more control. I work with both." },
+      { question: "Will I be able to update the store myself?", answer: "Yes. Products, prices, images and text stay editable in your Shopify or WordPress admin." },
+    ],
   },
   {
     slug: "frontend-developer",
@@ -63,7 +71,11 @@ export const services: Service[] = [
       { href: "/work/creora", name: "Creora", note: "A Next.js gallery page built around GSAP scroll animation.", image: "/images/projects/creora/hero.webp" },
       { href: "/work/harrive", name: "Harrive", note: "A Next.js studio site that leads visitors to book a call.", image: "/images/projects/harrive/home.webp" },
     ],
-    faq: [{ question: "Can you build from my Figma file?", answer: "Yes. Much of my work is turning Figma designs into pixel-accurate interfaces, including the interactions and animations." }, location, start],
+    faq: [
+      { question: "Can you build from my Figma file?", answer: "Yes. Much of my work is turning Figma designs into pixel-accurate interfaces, including the interactions and animations." },
+      { question: "Can you work in our existing codebase?", answer: "Yes. I can add features, rebuild screens or improve responsiveness in an existing React, Next.js or Vue project." },
+      { question: "Will I be able to edit the content myself?", answer: "Yes, if we include a CMS. Himont's website, for example, is managed in Prismic CMS." },
+    ],
   },
   {
     slug: "full-stack-developer",
@@ -86,7 +98,11 @@ export const services: Service[] = [
       { href: "/work/cootle-api", name: "Cootle API", note: "The Django REST API behind Cootle, with JWT authentication and WebSocket invitations.", image: "/images/projects/cootle-api/swagger.webp" },
       { href: "/work/assetilo-api", name: "Assetilo API", note: "A NestJS and TypeORM API for an asset management platform.", image: "/images/projects/assetilo-api/endpoints.webp" },
     ],
-    faq: [{ question: "Can you build both the frontend and the backend?", answer: "Yes. I work across React or Next.js interfaces and Node.js, NestJS or Django backends, so one person can take a feature from database to screen." }, location, start],
+    faq: [
+      { question: "Can you build both the frontend and the backend?", answer: "Yes. I work across React or Next.js interfaces and Node.js, NestJS or Django backends, so one person can take a feature from database to screen." },
+      { question: "Can you take over or extend an existing application?", answer: "Yes. I start by reading the code and how it runs, then agree with you what to fix or build first." },
+      { question: "Can you add logins, roles and team accounts?", answer: "Yes. I have worked on multi-tenant products with accounts, member invitations and JWT authentication." },
+    ],
   },
   {
     slug: "ai-developer",
@@ -109,7 +125,11 @@ export const services: Service[] = [
       { href: "/work/heylie", name: "Heylie", note: "A Hebrew-first store whose product data comes from an AI-assisted pipeline.", image: "/images/projects/heylie/storefront.webp" },
       { href: "/work/docuforge", name: "DocuForge", note: "A developer tool that reads source code and writes Markdown documentation.", image: "/images/projects/docuforge/landing.webp" },
     ],
-    faq: [{ question: "Do you train custom AI models?", answer: "My focus is building AI features into web products with existing models such as OpenAI's, not training models from scratch." }, location, start],
+    faq: [
+      { question: "Can you add AI to my existing app?", answer: "Yes. A chat assistant, an agent or an automated step can usually be added to an existing web app through its API." },
+      { question: "Do you train custom AI models?", answer: "My focus is building AI features into web products with existing models such as OpenAI's, not training models from scratch." },
+      { question: "What happens to my data?", answer: "Text sent to an AI provider is processed under that provider's terms. We decide together what is sent, and API keys stay on the server." },
+    ],
   },
   {
     slug: "chrome-extension-developer",
@@ -128,7 +148,11 @@ export const services: Service[] = [
     ],
     stack: ["JavaScript", "Manifest V3", "Side Panel API", "Content Scripts", "Extension Messaging"],
     work: [{ href: "/work/swiftboard", name: "SwiftBoard", note: "A published side panel extension that inserts saved snippets, links and media into any page.", image: "/images/projects/swiftboard/compose.webp" }],
-    faq: [{ question: "Have you published an extension?", answer: "Yes. SwiftBoard is published on the Chrome Web Store." }, location, start],
+    faq: [
+      { question: "Have you published an extension?", answer: "Yes. SwiftBoard is published on the Chrome Web Store." },
+      { question: "Can you update an old Manifest V2 extension?", answer: "Yes. Chrome has moved to Manifest V3, so older extensions need their background code and permissions updated." },
+      { question: "Will it work in Microsoft Edge and other browsers?", answer: "Edge, Brave and other Chromium browsers run most Chrome extensions with few or no changes. Firefox and Safari need extra work." },
+    ],
   },
 ];
 
