@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { FrameMarkers } from "@/components/layout/FrameMarkers";
 import { Arrow } from "@/components/ui/Arrow";
@@ -16,9 +17,13 @@ export function ServicesSection() {
       <ul className={styles.grid}>
         {services.map((service) => (
           <li className={styles.card} key={service.slug}>
-            <h3>{service.name}</h3>
-            <p>{service.summary}</p>
-            <Link href={servicePath(service.slug)}>{service.name} services <Arrow /></Link>
+            <div className={styles.preview}><div><Image src={service.shots[0].src} alt={service.shots[0].alt} fill quality={90} sizes="(max-width: 768px) 90vw, 45vw" /></div></div>
+            <div className={styles.edge} aria-hidden="true"><span className={styles.go}><Arrow direction="up-right" /></span></div>
+            <div className={styles.copy}>
+              <h3><Link href={servicePath(service.slug)}>{service.name}</Link></h3>
+              <p>{service.summary}</p>
+              <ul className={styles.tags} aria-label="Main tools">{service.stack.slice(0, 3).map((item) => <li key={item}>{item}</li>)}</ul>
+            </div>
           </li>
         ))}
       </ul>

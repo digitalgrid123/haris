@@ -93,7 +93,7 @@ export function Header() {
           </li>
           <li className={styles.contactItem}>
             <div className={styles.contactClip}>
-              <Link href={pathname === "/" || pathname === "/about" ? "#contact" : "/#contact"} className={`${styles.item} ${styles.contact}`}>
+              <Link href={pathname === "/" || pathname === "/about" || pathname.startsWith("/services/") ? "#contact" : "/#contact"} className={`${styles.item} ${styles.contact}`}>
                 Get in touch
               </Link>
             </div>
