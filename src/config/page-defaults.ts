@@ -49,8 +49,8 @@ export const pageDefaults = {
     "listeningTitle": "Listening Today",
     "spotify": "https://open.spotify.com/embed/track/2PGspMqtaZGhs7nFaHolmJ",
     "seo": {
-      "title": "About Muhammad Haris | Software Engineer",
-      "description": "I'm Muhammad Haris, a software engineer at BJS Soft Solutions in Lahore. I build with React, Next.js and Node.js, and care about fast, pixel-accurate UI.",
+      "title": "About Muhammad Haris | Frontend, Shopify & AI Developer",
+      "description": "Muhammad Haris is a software engineer at BJS Soft Solutions in Lahore, available for freelance frontend, Shopify and AI web app projects.",
       "keywords": [] as string[],
       "socialTitle": "",
       "socialDescription": "",

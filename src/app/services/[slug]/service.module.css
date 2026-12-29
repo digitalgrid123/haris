@@ -1,0 +1,18 @@
+.shell { padding-block-start: calc(var(--spacing) * 6); border-inline: 1px solid var(--border); }
+.intro, .section { padding: clamp(2rem, 5vw, 3rem) calc(var(--spacing) * 3); }
+.section { border-block-start: 1px solid var(--border); }
+.eyebrow { color: var(--secondary); font-size: var(--text-caption); }
+.intro h1 { max-inline-size: 22ch; margin-block: calc(var(--spacing) * 3); font-size: var(--text-hero); font-weight: 600; line-height: 1.1; letter-spacing: -0.05em; }
+.intro > p:not(.eyebrow) { max-inline-size: var(--container-prose); color: var(--secondary); line-height: 1.7; }
+.action { display: inline-flex; align-items: center; gap: 12px; min-block-size: 48px; margin-block-start: 24px; padding: 12px 22px; border-radius: 999px; background: var(--navigation-foreground); color: var(--surface); }
+.section h2 { margin-block-end: 24px; font-size: var(--text-heading); font-weight: 600; letter-spacing: -0.04em; }
+.list { display: grid; gap: 12px; padding-inline-start: 20px; list-style: disc; color: var(--secondary); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 24px; list-style: none; }
+.tags li { border: 1px solid var(--border); border-radius: 999px; background: var(--surface); font-size: var(--text-small); }
+.tags li:not(:has(a)), .tags a { display: inline-block; padding: 6px 14px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 24px; list-style: none; }
+.card { padding: 24px; border: 1px solid var(--border); border-radius: 24px; background: var(--surface); }
+.card h3 a { display: inline-flex; align-items: center; gap: 10px; min-block-size: 44px; font-weight: 600; }
+.card p, .faq p { color: var(--secondary); line-height: 1.6; }
+.faq { display: grid; gap: 24px; max-inline-size: var(--container-prose); }
+.faq h3 { margin-block-end: 8px; font-weight: 600; }

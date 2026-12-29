@@ -21,7 +21,7 @@
   },
   "about": {
     "set": {
-      "biography": "I'm Muhammad Haris, a software engineer in Lahore, currently at BJS Soft Solutions. I build SaaS applications, custom websites and full-stack web solutions, mostly with React.js, Next.js and TypeScript. On the server side I work with Next.js server functionality, Node.js, Express.js, NestJS and MongoDB, and with Django for some projects.\n\nI pay close attention to the details that make an interface feel right: turning a Figma design into a pixel-accurate layout, refining complex interactions, and building smooth animations with GSAP and Framer Motion. I also build and customise e-commerce stores on Shopify and WooCommerce.\n\nI value clean, maintainable code, clear communication, and solutions that solve real problems."
+      "biography": "I'm Muhammad Haris, a software engineer in Lahore, currently at BJS Soft Solutions. I build SaaS applications, custom websites and full-stack web solutions, mostly with React.js, Next.js and TypeScript. On the server side I work with Next.js server functionality, Node.js, Express.js, NestJS and MongoDB, and with Django for some projects.\n\nI pay close attention to the details that make an interface feel right: turning a Figma design into a pixel-accurate layout, refining complex interactions, and building smooth animations with GSAP and Framer Motion. I also build and customise e-commerce stores on Shopify and WooCommerce.\n\nI value clean, maintainable code, clear communication, and solutions that solve real problems. I also take on freelance projects as a frontend, full-stack, Shopify and AI developer, including AI agents and OpenAI-powered features."
     },
     "industriesAdd": [
       "E-commerce",
@@ -361,18 +361,11 @@
     "workDescription": "A few highlights: a full-stack SaaS platform, an AI developer tool, a Shopify store, a Chrome extension and a corporate website.",
     "set": {
       "experience": "4+ Years Experience",
-      "heroDescription": "Software engineer building SaaS applications, custom websites and full-stack web solutions with React, Next.js and TypeScript.",
-      "seoDescription": "Software engineer in Lahore building SaaS products, websites, Shopify stores and Chrome extensions with React, Next.js, TypeScript and Node.js.",
+      "heroDescription": "Freelance software developer in Lahore building frontend and full-stack web apps, Shopify stores and AI-powered products with React, Next.js and TypeScript.",
+      "seoDescription": "Freelance software developer in Lahore for frontend (React, Next.js), full-stack, Shopify and AI web apps. Hire Muhammad Haris for your next project.",
       "coverTitle": "HARRIS",
-      "seoTitle": "Muhammad Haris — Software Engineer in Lahore",
-      "seoKeywords": [
-        "Muhammad Haris",
-        "software engineer Lahore",
-        "React developer",
-        "Next.js developer",
-        "full-stack developer",
-        "Shopify developer"
-      ],
+      "seoTitle": "Muhammad Haris — Freelance Software & Shopify Developer",
+      "seoKeywords": ["Muhammad Haris", "freelancer", "freelance developer Lahore", "software developer", "software engineer Lahore", "frontend developer", "React developer", "Next.js developer", "full-stack developer", "Shopify developer", "AI developer"],
       "seoImageAlt": "Muhammad Haris, Software Engineer"
     }
   },
@@ -385,8 +378,8 @@
       "description": "Case studies from my work: SaaS dashboards, company websites, Shopify stores, a Chrome extension and backend APIs, with screenshots and the stack used."
     },
     "about": {
-      "title": "About Muhammad Haris | Software Engineer",
-      "description": "I'm Muhammad Haris, a software engineer at BJS Soft Solutions in Lahore. I build with React, Next.js and Node.js, and care about fast, pixel-accurate UI."
+      "title": "About Muhammad Haris | Frontend, Shopify & AI Developer",
+      "description": "Muhammad Haris is a software engineer at BJS Soft Solutions in Lahore, available for freelance frontend, Shopify and AI web app projects."
     },
     "resume": {
       "title": "Resume | Muhammad Haris, Software Engineer",

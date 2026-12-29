@@ -1,6 +1,7 @@
 import "server-only";
 import { person, site } from "@/config/site";
 import { projectPath } from "@/config/project-pages";
+import { services, servicePath } from "@/config/services";
 import { getHomeContent } from "@/server/services/home-content";
 import { getPageContent } from "@/server/services/page-content";
 import { getPublishedProjects } from "@/server/services/projects";
@@ -39,6 +40,10 @@ export async function buildLlmsText(full: boolean) {
   out.push(`- [Work](${url("/work")}): all projects and case studies, grouped by type`);
   out.push(`- [About](${url("/about")}): background, approach and interests`);
   out.push(`- [Resume](${url("/resume")}): experience, projects, skills and education`, "");
+
+  out.push("## Freelance services", "");
+  for (const service of services) out.push(`- [${service.name}](${url(servicePath(service.slug))}): ${service.summary}`);
+  out.push("");
 
   if (resume) {
     for (const section of resume.sections.filter((item) => item.enabled && item.title !== "Projects")) {

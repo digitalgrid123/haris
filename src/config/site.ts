@@ -9,7 +9,7 @@ export const site = {
   brand: "haris.",
   role: "Software Engineer",
   experienceLabel: "4+ Years Experience",
-  description: "Muhammad Haris, Software Engineer in Lahore, building SaaS applications, custom websites and full-stack web solutions with React.js, Next.js, TypeScript and Node.js.",
+  description: "Freelance software developer in Lahore for frontend (React, Next.js), full-stack, Shopify and AI web apps. Hire Muhammad Haris for your next project.",
   url: url.origin,
   isConfigured: !["example.com", "localhost", "127.0.0.1", "[::1]"].includes(url.hostname),
 } as const;
@@ -26,5 +26,5 @@ export const person = {
   countryName: "Pakistan",
   alumniOf: "University of the Punjab",
   image: "/images/haris-editorial-color-v2.webp",
-  knowsAbout: ["React", "Next.js", "TypeScript", "Node.js", "Shopify", "NestJS", "Django", "GSAP", "Framer Motion", "MongoDB", "Chrome Extensions"],
+  knowsAbout: ["React", "Next.js", "TypeScript", "Node.js", "Shopify", "NestJS", "Django", "GSAP", "Framer Motion", "MongoDB", "Chrome Extensions", "Frontend Development", "Software Development", "Shopify Development", "AI Application Development", "OpenAI API"],
 } as const;
