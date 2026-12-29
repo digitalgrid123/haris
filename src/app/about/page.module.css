@@ -134,7 +134,7 @@
 
 @media (max-width: 40rem) {
   .intro { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
-  .portrait { inline-size: 11.25rem; }
+  .portrait { inline-size: 11.25rem; justify-self: center; }
   .grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
   .card { min-block-size: 8.125rem; }
 }
