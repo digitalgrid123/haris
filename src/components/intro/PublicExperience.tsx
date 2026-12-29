@@ -2,6 +2,7 @@
 
 import { Suspense, useEffect, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
+import { MotionReady } from "@/components/motion/MotionRoot";
 import { OpeningCover } from "./OpeningCover";
 
 export function PublicExperience({ children }: { children: ReactNode }) {
@@ -23,5 +24,5 @@ export function PublicExperience({ children }: { children: ReactNode }) {
   }, [admin]);
 
   if (admin) return children;
-  return <><OpeningCover title={cover?.title} year={cover?.year} loading={!cover} /><div hidden={!cover}><Suspense fallback={null}>{children}</Suspense></div></>;
+  return <><OpeningCover title={cover?.title} year={cover?.year} loading={!cover} /><div hidden={!cover}><Suspense fallback={null}>{children}<MotionReady /></Suspense></div></>;
 }

@@ -1,15 +1,26 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(useGSAP);
 
+const ContentReady = createContext<() => void>(() => {});
+
+/** Render last inside a Suspense boundary: it tells MotionRoot to scan again once that content is on the page. */
+export function MotionReady() {
+  const notify = useContext(ContentReady);
+  useEffect(() => { notify(); }, [notify]);
+  return null;
+}
+
 export function MotionRoot({ children }: { children: ReactNode }) {
   const scope = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
+  const [contentVersion, setContentVersion] = useState(0);
+  const contentReady = useCallback(() => setContentVersion((version) => version + 1), []);
   useGSAP(() => {
     const root = scope.current;
     if (!root) return;
@@ -78,6 +89,6 @@ export function MotionRoot({ children }: { children: ReactNode }) {
       return () => { observer.disconnect(); cleanups.forEach((cleanup) => cleanup()); context.revert(); };
     });
     return () => media.revert();
-  }, { scope, dependencies: [pathname], revertOnUpdate: true });
-  return <div ref={scope} style={{ display: "contents" }}>{children}</div>;
+  }, { scope, dependencies: [pathname, contentVersion], revertOnUpdate: true });
+  return <ContentReady.Provider value={contentReady}><div ref={scope} style={{ display: "contents" }}>{children}</div></ContentReady.Provider>;
 }
