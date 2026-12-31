@@ -7,7 +7,7 @@ import { AdminIcon, type IconName } from "./AdminIcon";
 
 export function AdminNavigation({ id, onNavigate }: { id?: string; onNavigate?: () => void }) {
   const pathname = usePathname();
-  if (pathname === "/admin/login") return null;
+  if (["/admin/login", "/admin/forgot", "/admin/reset"].includes(pathname)) return null;
   const links: { href: string; label: string; icon: IconName }[] = [
     { href: "/admin", label: "Inbox", icon: "inbox" },
     { href: "/admin/analytics", label: "Analytics", icon: "analytics" },

@@ -88,7 +88,9 @@ Open `/admin` to manage contact messages. The admin area is separate from the po
 
 Run `npm run admin:setup` from the project directory. Choose your username, enter a masked password, then confirm it. Use at least 8 characters and at most 72 UTF-8 bytes. Only the bcrypt hash (cost 12) and username are saved to ignored `.env.local`; your password is never printed or saved as plain text. Restart `npm run dev`, then visit `http://localhost:3000/admin` and sign in. No credentials are created automatically, and there is no default password or public registration. The existing MongoDB configuration in `.env` continues to work.
 
-To reset the password, run `npm run admin:reset` and restart. Changing the configured username or password hash invalidates existing sessions. For deployment, copy `ADMIN_USERNAME` and `ADMIN_PASSWORD_HASH` from `.env.local` into private hosting environment variables, along with the MongoDB settings; redeploy. Never use a `NEXT_PUBLIC_` prefix for credentials. Production requires HTTPS because the session cookie is Secure.
+The login is stored in MongoDB (`admin_credentials`) and shared by every deployment that uses the same database, so nothing has to be copied to the hosting settings. `ADMIN_USERNAME` and `ADMIN_PASSWORD_HASH` are only used until a login is saved there.
+
+To change the password, click **Forgot password?** on the login page. A one-time link, valid for 30 minutes, is emailed through Resend to `ADMIN_EMAIL`, or `CONTACT_NOTIFICATION_EMAIL` when that is not set. No other address can receive it. Saving a new password signs out every device. `npm run admin:reset` does the same from a terminal. Production requires HTTPS because the session cookie is Secure.
 
 The dashboard displays 20 messages per page, with all/unread/read filters and counts. Message times use Asia/Karachi. Mark messages read or unread without changing their contents. Deletion is permanent and requires the confirmation button in the message card. Email links open your own mail app.
 
@@ -140,7 +142,7 @@ Resend plan limits and sender restrictions apply; see [pricing](https://resend.c
 
 Authentication uses a single owner account, bcrypt password hashing (existing scrypt credentials remain supported), cryptographically random opaque session cookies, and hashed tokens stored in MongoDB. Sessions expire after eight hours and are revoked on logout. MongoDB TTL indexes clean expired sessions and login attempt counters. Expiry is also enforced in queries, independently of TTL cleanup. The database user needs index-creation permission. All message mutations check session authorization and request origin. Admin pages are dynamically rendered, with no shared cache.
 
-Login attempts are limited to eight per username per 15-minute UTC window and 50 globally per window. This can temporarily prevent login after repeated failures. No IP addresses are stored. No MFA or password recovery email is provided; use the local reset command. Protect your hosting account and env files, and use a dedicated identity provider if you later need multiple admins.
+Login attempts are limited to eight per username per 15-minute UTC window and 50 globally per window. This can temporarily prevent login after repeated failures. No IP addresses are stored. No MFA is provided. Protect your hosting account and env files, and use a dedicated identity provider if you later need multiple admins.
 
 Authentication unit tests: `node --experimental-strip-types --test tests/admin-auth.test.mjs tests/contact.test.mjs`.
 

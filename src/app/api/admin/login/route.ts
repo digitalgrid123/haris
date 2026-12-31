@@ -1,12 +1,12 @@
 import { cookies } from "next/headers";
 import type { NextRequest } from "next/server";
 import {
-  adminConfigured,
   adminCookie,
   allowLogin,
   createAdminSession,
   sessionCookieOptions,
 } from "@/server/auth/admin";
+import { getCredentials } from "@/server/auth/credentials";
 import { equalText, verifyPassword } from "@/server/auth/password";
 import {
   adminResponse,
@@ -22,10 +22,6 @@ export const runtime = "nodejs";
 export async function POST(request: NextRequest) {
   if (!sameOrigin(request))
     return adminResponse("Invalid request origin.", 403);
-  if (!adminConfigured()) {
-    await logLoginFailure("not configured");
-    return adminResponse("Admin access has not been configured.", 503);
-  }
   const input = await readAdminBody(request);
   if (
     !input ||
@@ -38,18 +34,23 @@ export async function POST(request: NextRequest) {
   )
     return adminResponse("Enter your username and password.", 400);
   try {
+    const credentials = await getCredentials();
+    if (!credentials) {
+      await logLoginFailure("not configured", "");
+      return adminResponse("Admin access has not been configured.", 503);
+    }
     if (!(await withinLimit("login-ip", clientIp(request.headers), 10, 900)) || !(await allowLogin(input.username.trim())))
       return adminResponse("Too many attempts. Try again in 15 minutes.", 429);
     const passwordMatches = await verifyPassword(
       input.password,
-      process.env.ADMIN_PASSWORD_HASH!,
+      credentials.passwordHash,
     );
-    const usernameMatches = equalText(input.username.trim(), process.env.ADMIN_USERNAME!.trim());
+    const usernameMatches = equalText(input.username.trim(), credentials.username);
     if (!usernameMatches || !passwordMatches) {
-      await logLoginFailure(usernameMatches ? "password" : passwordMatches ? "username" : "username and password", input.password !== input.password.trim());
+      await logLoginFailure(usernameMatches ? "password" : passwordMatches ? "username" : "username and password", credentials.passwordHash, input.password !== input.password.trim());
       return adminResponse("Incorrect username or password.", 401);
     }
-    const token = await createAdminSession();
+    const token = await createAdminSession(credentials);
     (await cookies()).set(adminCookie, token, sessionCookieOptions());
     return adminResponse("Signed in.", 200);
   } catch {

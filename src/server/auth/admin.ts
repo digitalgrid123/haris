@@ -1,8 +1,8 @@
 import "server-only";
 import { createHash, randomBytes } from "node:crypto";
 import { cookies } from "next/headers";
-import { getDatabase, isDatabaseConfigured } from "@/server/db/mongodb";
-import { validPasswordHash } from "./password";
+import { getDatabase } from "@/server/db/mongodb";
+import { getCredentials, type Credentials } from "./credentials";
 
 export const adminCookie = "haris_admin_session";
 export const sessionSeconds = 8 * 60 * 60;
@@ -10,12 +10,9 @@ type AdminSession = { _id: string; username: string; credentialVersion: string; 
 type LoginLimit = { _id: string; count: number; expiresAt: Date };
 let indexes: Promise<unknown> | undefined;
 
-export function adminConfigured() {
-  return isDatabaseConfigured() && Boolean(process.env.ADMIN_USERNAME?.trim()) && validPasswordHash(process.env.ADMIN_PASSWORD_HASH || "");
-}
-
-function credentialVersion() {
-  return createHash("sha256").update(`${process.env.ADMIN_USERNAME}:${process.env.ADMIN_PASSWORD_HASH}`).digest("hex");
+/** Changes with the username or password, which ends every session made before. */
+function credentialVersion({ username, passwordHash }: Credentials) {
+  return createHash("sha256").update(`${username}:${passwordHash}`).digest("hex");
 }
 
 export function sessionHash(token: string) {
@@ -50,24 +47,25 @@ export async function allowLogin(username: string) {
   return true;
 }
 
-export async function createAdminSession() {
+export async function createAdminSession(credentials: Credentials) {
   const { sessions } = await authCollections();
   const token = randomBytes(32).toString("hex");
   await sessions.insertOne({
     _id: sessionHash(token),
-    username: process.env.ADMIN_USERNAME!.trim(),
-    credentialVersion: credentialVersion(),
+    username: credentials.username,
+    credentialVersion: credentialVersion(credentials),
     expiresAt: new Date(Date.now() + sessionSeconds * 1000),
   });
   return token;
 }
 
 export async function getAdminSession() {
-  if (!adminConfigured()) return null;
   const token = (await cookies()).get(adminCookie)?.value;
   if (!token || !/^[a-f0-9]{64}$/.test(token)) return null;
+  const credentials = await getCredentials();
+  if (!credentials) return null;
   const { sessions } = await authCollections();
-  const session = await sessions.findOne({ _id: sessionHash(token), credentialVersion: credentialVersion(), expiresAt: { $gt: new Date() } });
+  const session = await sessions.findOne({ _id: sessionHash(token), credentialVersion: credentialVersion(credentials), expiresAt: { $gt: new Date() } });
   return session ? { username: session.username } : null;
 }
 

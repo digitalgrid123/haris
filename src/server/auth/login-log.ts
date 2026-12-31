@@ -10,8 +10,8 @@ let index: Promise<unknown> | undefined;
  * whether it had stray spaces, and a fingerprint of the configured hash, which shows whether two
  * deployments share the same login settings. Entries are deleted after 30 days.
  */
-export async function logLoginFailure(reason: LoginFailure["reason"], spaces = false) {
-  const settings = createHash("sha256").update(process.env.ADMIN_PASSWORD_HASH || "").digest("hex").slice(0, 8);
+export async function logLoginFailure(reason: LoginFailure["reason"], passwordHash: string, spaces = false) {
+  const settings = createHash("sha256").update(passwordHash).digest("hex").slice(0, 8);
   const entry: LoginFailure = { at: new Date(), environment: process.env.VERCEL_ENV || "local", reason, settings, spaces };
   console.warn(JSON.stringify({ event: "admin_login_failed", ...entry }));
   try {

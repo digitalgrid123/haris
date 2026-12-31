@@ -30,7 +30,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
     return () => { drawer?.close(); document.body.style.overflow = previous; trigger?.focus(); };
   }, [open]);
   if (pathname.endsWith("/preview")) return <div className={styles.previewFrame}>{children}</div>;
-  if (pathname === "/admin/login") return <main className={styles.shell}><header className={styles.header}><Link className={styles.brand} href="/">haris<span>.</span></Link><span className={styles.privateLabel}>Private workspace</span><Link className={styles.backLink} href="/">View portfolio ↗</Link></header>{children}</main>;
+  if (["/admin/login", "/admin/forgot", "/admin/reset"].includes(pathname)) return <main className={styles.shell}><header className={styles.header}><Link className={styles.brand} href="/">haris<span>.</span></Link><span className={styles.privateLabel}>Private workspace</span><Link className={styles.backLink} href="/">View portfolio ↗</Link></header>{children}</main>;
   return <div className={styles.dashboardFrame} data-collapsed={collapsed}>
     <aside className={styles.dashboardSidebar} aria-label="Workspace sidebar">
       <div className={styles.sidebarBrand}><Link href="/admin" className={styles.brand} aria-label="Haris workspace">{collapsed ? "h" : "haris"}<span>.</span></Link><button type="button" className={styles.iconButton} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} aria-expanded={!collapsed} aria-controls="desktop-admin-navigation" onClick={() => setCollapsed(!collapsed)}><AdminIcon name="collapse" size={18} /></button></div>

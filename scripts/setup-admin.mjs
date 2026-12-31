@@ -3,6 +3,7 @@ import { input, password as passwordPrompt } from "@inquirer/prompts";
 import { hash } from "bcryptjs";
 import { resolve } from "node:path";
 import nextEnv from "@next/env";
+import { MongoClient } from "mongodb";
 
 nextEnv.loadEnvConfig(process.cwd(), true);
 const reset = process.argv.includes("--reset");
@@ -29,13 +30,24 @@ if ((process.env.ADMIN_PASSWORD_HASH || /^ADMIN_PASSWORD_HASH=\S+/m.test(existin
       validate: (value) => value === password || "Passwords do not match. Try again.",
     });
     let content = existing;
-    const values = { ADMIN_USERNAME: username, ADMIN_PASSWORD_HASH: (await hash(password, 12)).replaceAll("$", "\\$") };
+    const passwordHash = await hash(password, 12);
+    const values = { ADMIN_USERNAME: username, ADMIN_PASSWORD_HASH: passwordHash.replaceAll("$", "\\$") };
     for (const [name, value] of Object.entries(values)) {
       const pattern = new RegExp(`^${name}=.*$`, "m");
       content = pattern.test(content) ? content.replace(pattern, () => `${name}=${value}`) : `${content.trimEnd()}\n${name}=${value}\n`;
     }
     writeFileSync(filename, content.trimStart(), { mode: 0o600 });
-    process.stdout.write(`\nAdmin username and bcrypt password hash saved to .env.local.\nUsername: ${username}\nYour password was not printed or saved as plain text.\nRestart the app, then open /admin.\n`);
+    // The login in the database is the one that is used, on this computer and on the live site.
+    let database = "The database was not updated, because MONGODB_URI is not set.";
+    if (process.env.MONGODB_URI?.trim()) {
+      const client = new MongoClient(process.env.MONGODB_URI.trim(), { serverSelectionTimeoutMS: 8000 });
+      try {
+        await client.db(process.env.MONGODB_DB?.trim() || "haris_portfolio").collection("admin_credentials").updateOne({ _id: "owner" }, { $set: { username, passwordHash, updatedAt: new Date() } }, { upsert: true });
+        database = "Saved to the database: use it here and on the live site.";
+      } catch { database = "The database could not be reached, so the old password still applies. Run this again."; }
+      finally { await client.close().catch(() => undefined); }
+    }
+    process.stdout.write(`\n${database}\nAdmin username and bcrypt password hash saved to .env.local.\nUsername: ${username}\nYour password was not printed or saved as plain text.\nRestart the app, then open /admin.\n`);
   } catch (error) {
     if (error?.name === "ExitPromptError" || error?.name === "AbortPromptError") {
       console.error("Admin setup cancelled. No credentials were changed.");

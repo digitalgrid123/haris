@@ -1099,3 +1099,8 @@
 .editorField .indexSettings .checkboxCard strong { color: var(--foreground); }
 
 .empty a.primaryButton { font-size: 13px; text-decoration: none; }
+.loginSolo { max-inline-size: 500px; margin: 48px auto; }
+.loginSwitch { margin-block-start: 18px; font-size: 13px; text-align: center; }
+.loginSwitch a { display: inline-block; padding-block: 8px; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.loginForm .loginShow { display: flex; align-items: center; gap: 10px; margin-block-start: 14px; font-weight: 400; }
+.loginForm .loginShow input { inline-size: 18px; block-size: 18px; min-block-size: 0; margin: 0; padding: 0; accent-color: var(--accent); }

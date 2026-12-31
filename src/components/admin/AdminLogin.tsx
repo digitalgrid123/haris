@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { MaskIcon } from "@/components/ui/MaskIcon";
@@ -34,5 +35,6 @@ export function AdminLogin({ configured }: { configured: boolean }) {
     <label htmlFor="admin-password">Password</label><div className={styles.passwordField}><input id="admin-password" name="password" type={showPassword ? "text" : "password"} autoComplete="current-password" placeholder="Enter your password" maxLength={1024} required disabled={!configured || pending} aria-describedby={error ? "login-feedback" : undefined} /><button type="button" aria-controls="admin-password" aria-label={showPassword ? "Hide password" : "Show password"} aria-pressed={showPassword} disabled={!configured || pending} onClick={() => setShowPassword(!showPassword)}><MaskIcon src={showPassword ? "/icons/eye-off.svg" : "/icons/eye.svg"} size={20} /></button></div>
     <button className={styles.primaryButton} disabled={!configured || pending}>{pending ? "Signing in..." : "Sign in"}</button>
     <p id="login-feedback" className={styles.feedback} role="alert">{error}</p>
+    <p className={styles.loginSwitch}><Link href="/admin/forgot">Forgot password?</Link></p>
   </form>;
 }

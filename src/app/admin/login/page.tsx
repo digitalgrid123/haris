@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
-import { adminConfigured, getAdminSession } from "@/server/auth/admin";
+import { getAdminSession } from "@/server/auth/admin";
+import { getCredentials } from "@/server/auth/credentials";
 import { AdminLogin } from "@/components/admin/AdminLogin";
 import { AdminIcon } from "@/components/admin/AdminIcon";
 import styles from "../admin.module.css";
@@ -17,7 +18,7 @@ export default async function AdminLoginPage() {
     <section className={styles.loginPanel}>
       <span className={styles.panelIcon}><AdminIcon name="lock" size={23} /></span>
       <p className={styles.eyebrow}>Admin access</p><h1>Welcome back<span>.</span></h1>
-      <p className={styles.muted}>Sign in to your portfolio workspace.</p><AdminLogin configured={adminConfigured()} />
+      <p className={styles.muted}>Sign in to your portfolio workspace.</p><AdminLogin configured={Boolean(await getCredentials().catch(() => null))} />
       <p className={styles.loginFootnote}><AdminIcon name="lock" size={13} /> Private access. Just for you.</p>
     </section>
   </div>;
