@@ -5,6 +5,7 @@ import { robotsFor, siteName } from "@/server/services/page-seo";
 import { MotionRoot } from "@/components/motion/MotionRoot";
 import { PublicExperience } from "@/components/intro/PublicExperience";
 import { Analytics } from "@/components/analytics/Analytics";
+import { ContactLinks } from "@/components/layout/ContactLinks";
 import "./globals.css";
 
 const inter = Inter({
@@ -63,7 +64,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${inter.variable} ${funnelDisplay.variable} ${geist.variable}`}>
-      <body><MotionRoot><PublicExperience>{children}</PublicExperience></MotionRoot><Analytics /></body>
+      <body><MotionRoot><PublicExperience>{children}</PublicExperience></MotionRoot><ContactLinks /><Analytics /></body>
     </html>
   );
 }
