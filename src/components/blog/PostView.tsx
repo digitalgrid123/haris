@@ -43,7 +43,7 @@ export function PostView({ post, related = [] }: { post: BlogPost; related?: Blo
               <div className={styles.share}><span>Share</span><a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`} target="_blank" rel="noopener noreferrer">LinkedIn</a><CopyLink url={url} /></div>
               <aside className={styles.author}>
                 <Image src={person.image} alt={person.fullName} width={72} height={72} />
-                <div><h2>Written by {person.fullName}</h2><p>{person.jobTitle} in {person.locality}, building web apps, Shopify stores and AI features with React and Next.js.</p><p><Link href="/work">See my work</Link></p></div>
+                <div><h2>Written by {person.fullName}</h2><p>{person.jobTitle} building web apps, Shopify stores and AI features with React and Next.js.</p><p><Link href="/work">See my work</Link></p></div>
               </aside>
             </div>
           </div>
