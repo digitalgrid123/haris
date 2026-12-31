@@ -40,10 +40,10 @@ export function PostView({ post, related = [] }: { post: BlogPost; related?: Blo
               {post.takeaways.length > 0 && <section className={styles.takeaways} aria-label="Worth remembering"><h2>Worth remembering</h2><ul>{post.takeaways.map((item) => <li key={item}><InlineMarkdown text={item} /></li>)}</ul></section>}
               <div className={styles.prose}><Markdown parsed={parsed} /></div>
               {post.faqs.length > 0 && <section className={styles.faqs} aria-labelledby="questions"><h2 id="questions">Questions people ask</h2>{post.faqs.map((faq) => <div key={faq.question}><h3>{faq.question}</h3><p><InlineMarkdown text={faq.answer} /></p></div>)}</section>}
-              <div className={styles.share}><span>Share</span><a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`} target="_blank" rel="noopener noreferrer">LinkedIn</a><a href={`https://x.com/intent/post?url=${encodeURIComponent(url)}&text=${encodeURIComponent(post.title)}`} target="_blank" rel="noopener noreferrer">X</a><CopyLink url={url} /></div>
+              <div className={styles.share}><span>Share</span><a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`} target="_blank" rel="noopener noreferrer">LinkedIn</a><CopyLink url={url} /></div>
               <aside className={styles.author}>
                 <Image src={person.image} alt={person.fullName} width={72} height={72} />
-                <div><h2>Written by {person.fullName}</h2><p>{person.jobTitle} in {person.locality}, building web apps, Shopify stores and AI features with React and Next.js.</p><p><Link href="/work">See my work</Link><Link href="/#contact">Start a project</Link></p></div>
+                <div><h2>Written by {person.fullName}</h2><p>{person.jobTitle} in {person.locality}, building web apps, Shopify stores and AI features with React and Next.js.</p><p><Link href="/work">See my work</Link></p></div>
               </aside>
             </div>
           </div>
