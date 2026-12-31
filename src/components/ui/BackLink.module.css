@@ -1,0 +1,10 @@
+a.back { --circle: var(--background); display: inline-flex; align-items: center; gap: 10px; inline-size: fit-content; min-block-size: 44px; padding: 5px 18px 5px 6px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--foreground); font-family: var(--font-sans); font-size: 14px; font-weight: 500; line-height: 1.2; letter-spacing: 0; text-decoration: none; text-transform: none; white-space: nowrap; transition: border-color 0.2s, box-shadow 0.2s; }
+.circle { display: grid; place-items: center; inline-size: 32px; block-size: 32px; flex-shrink: 0; border-radius: 50%; background: var(--circle); transition: background 0.2s, color 0.2s; }
+.circle svg { transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+a.back:hover { border-color: #aebcf2; color: var(--foreground); box-shadow: 0 4px 14px rgb(1 20 56 / 7%); }
+a.back:hover .circle { background: var(--navigation-foreground); color: var(--surface); }
+a.back:hover svg { transform: translateX(-3px); }
+a.back[data-tone="dark"] { --circle: rgb(255 255 255 / 14%); min-block-size: 40px; padding: 4px 16px 4px 5px; border-color: rgb(255 255 255 / 26%); background: transparent; color: #fff; font-size: 13px; }
+a.back[data-tone="dark"] .circle { inline-size: 30px; block-size: 30px; }
+a.back[data-tone="dark"]:hover { border-color: #fff; color: #fff; box-shadow: none; }
+a.back[data-tone="dark"]:hover .circle { background: #fff; color: var(--navigation-foreground); }

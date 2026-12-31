@@ -1,3 +1,4 @@
+import { BackLink } from "@/components/ui/BackLink";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { isPageKey } from "@/config/page-cms";
@@ -28,5 +29,5 @@ export default async function Page({ params, searchParams }: { params: Promise<{
     const query = await searchParams;
     preview = projects.length ? <ProjectView project={projects.find(project => project.id === query.id) || projects[0]} /> : <section className={styles.empty}><h1>No projects yet</h1><p>Add a project in the editor, then save a draft to preview it here.</p></section>;
   }
-  return <><div className={styles.previewBanner}><span>Private saved content preview</span>{projects && <nav>{projects.map(project => <Link key={project.id} href={`?id=${project.id}`}>{project.name}</Link>)}</nav>}<Link href={`/admin/pages/${key}`}>Back to editor</Link></div>{preview}</>;
+  return <><div className={styles.previewBanner}><span>Private saved content preview</span>{projects && <nav>{projects.map(project => <Link key={project.id} href={`?id=${project.id}`}>{project.name}</Link>)}</nav>}<BackLink tone="dark" href={`/admin/pages/${key}`}>Back to editor</BackLink></div>{preview}</>;
 }

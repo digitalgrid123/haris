@@ -1,3 +1,4 @@
+import { BackLink } from "@/components/ui/BackLink";
 import Image from "next/image";
 import type { getPublishedProjects } from "@/server/services/projects";
 import { Header } from "@/components/layout/Header";
@@ -21,7 +22,7 @@ export function ProjectView({project}: {project: Awaited<ReturnType<typeof getPu
       <main id="home" className={`container-shell ${styles.shell}`}>
         <section className={styles.intro} aria-labelledby="project-title">
           <FrameMarkers bottom />
-          <div className={styles.summary}><h1 id="project-title">{project.name}: {project.title}</h1>
+          <div className={styles.summary}><div className={styles.back}><BackLink href="/work">All projects</BackLink></div><h1 id="project-title">{project.name}: {project.title}</h1>
           <p className={styles.description}>{project.description}</p><p className={`${styles.description} ${styles.detail}`}>{project.detail}</p>
           {(project.liveUrl || project.codeUrl) && <div className={styles.links}>{project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className={styles.primaryLink}>Visit live site ↗</a>}{project.codeUrl && <a href={project.codeUrl} target="_blank" rel="noopener noreferrer" className={styles.secondaryLink}>View code ↗</a>}</div>}
           <dl className={styles.facts}>

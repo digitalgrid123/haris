@@ -971,7 +971,7 @@
 .imageLightbox header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-block-end: 20px; }
 .imageLightbox h2 { font-size: 16px; font-weight: 500; }
 .previewFrame { padding-block-start: 48px; }
-.previewBanner { position: fixed; inset: 0 0 auto; z-index: 100; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-block-size: 48px; padding: 12px 24px; background: light-dark(#10182b, #d8e3fa); color: light-dark(#fff, #121a2c); font-size: 12px; }
+.previewBanner { position: fixed; inset: 0 0 auto; z-index: 100; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-block-size: 48px; padding: 3px 24px; background: light-dark(#10182b, #d8e3fa); color: light-dark(#fff, #121a2c); font-size: 12px; }
 .previewBanner a { text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 1050px) { .sectionTabs { display: flex; flex-wrap: wrap; gap: 6px; margin-block: 12px; } .sectionTabs > button { inline-size: auto; } .sectionTabs small { margin-inline-start: 6px; } }
 @media (max-width: 600px) { .imagePickerPreview { block-size: 200px; } .imagePicker { padding: 12px; } .imagePickerActions > button { flex: 1; } .checkboxCard em { display: none; } .indexSettings .checkboxCard { padding: 14px; } }
@@ -1104,3 +1104,6 @@
 .loginSwitch a { display: inline-block; padding-block: 8px; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .loginForm .loginShow { display: flex; align-items: center; gap: 10px; margin-block-start: 14px; font-weight: 400; }
 .loginForm .loginShow input { inline-size: 18px; block-size: 18px; min-block-size: 0; margin: 0; padding: 0; accent-color: var(--accent); }
+
+.loginBack { display: grid; justify-items: center; margin-block-start: 20px; }
+.titleRow a + h1 { margin-block-start: 22px; }

@@ -1,5 +1,6 @@
 "use client";
 
+import { BackLink } from "@/components/ui/BackLink";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { connectionMessage, responseMessage } from "@/components/ui/request-feedback";
@@ -20,7 +21,7 @@ export function ForgotPassword() {
       <button className={styles.primaryButton} disabled={pending}>{pending ? "Sending..." : "Email me a reset link"}</button>
       <p className={styles.feedback} role="alert">{result?.text}</p>
     </>}
-    <p className={styles.loginSwitch}><Link href="/admin/login">Back to sign in</Link></p>
+    <div className={styles.loginBack}><BackLink href="/admin/login">Back to sign in</BackLink></div>
   </form>;
 }
 

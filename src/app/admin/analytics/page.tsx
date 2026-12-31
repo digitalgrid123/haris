@@ -1,3 +1,4 @@
+import { BackLink } from "@/components/ui/BackLink";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getAdminSession } from "@/server/auth/admin";
@@ -273,10 +274,10 @@ function Audience({ report, href }: { report: AnalyticsReport; href: Href }) {
 
 function Visitors({ report, visitor, requested, href }: { report: AnalyticsReport; visitor: VisitorDetail | null; requested?: string; href: Href }) {
   if (requested) {
-    if (!visitor) return <section className={view.card}><h2>Visitor not found</h2><Empty>This visit is outside the selected range. <Link href={href({ visitor: undefined })}>Back to all visitors</Link></Empty></section>;
+    if (!visitor) return <section className={view.card}><h2>Visitor not found</h2><Empty>This visit is outside the selected range. </Empty><BackLink href={href({ visitor: undefined })}>All visitors</BackLink></section>;
     return (
       <section className={`${view.card} ${view.wide}`}>
-        <Link href={href({ visitor: undefined })} className={view.back}>← All visitors</Link>
+        <BackLink href={href({ visitor: undefined })}>All visitors</BackLink>
         <div className={view.profile}>
           <div className={view.avatar} aria-hidden="true">{flag(visitor.country)}</div>
           <div>

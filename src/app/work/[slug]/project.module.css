@@ -54,3 +54,5 @@
 .secondaryLink { border: 1px solid var(--border); color: var(--navigation-foreground); background: var(--surface); }
 .primaryLink:hover { opacity: .85; } .secondaryLink:hover { border-color: var(--accent); }
 .factLink { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+.back { margin-block-end: 28px; }

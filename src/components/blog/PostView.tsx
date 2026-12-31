@@ -1,3 +1,4 @@
+import { BackLink } from "@/components/ui/BackLink";
 import Image from "next/image";
 import Link from "next/link";
 import { blogPath } from "@/config/blog";
@@ -21,6 +22,7 @@ export function PostView({ post, related = [] }: { post: BlogPost; related?: Blo
       <main id="blog-main">
         <article>
           <header className={styles.postHeader}>
+            <div className={styles.back}><BackLink href="/blog">All articles</BackLink></div>
             {post.tags.length > 0 && <p className={styles.tags}>{post.tags.join(" · ")}</p>}
             <h1>{post.title}</h1>
             <p className={styles.lead}>{post.description}</p>

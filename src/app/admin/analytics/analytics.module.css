@@ -154,8 +154,6 @@ a.barRow:hover { background: var(--row-hover); }
 .personPath { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; overflow: hidden; font-weight: 500; }
 
 /* ---- single visitor ---- */
-.back { justify-self: start; color: var(--secondary); font-size: 13px; text-decoration: none; }
-.back:hover { color: var(--foreground); }
 .profile { display: flex; align-items: center; gap: 14px; }
 .profile h2 { font-size: 22px; letter-spacing: -0.03em; }
 .avatar { display: grid; place-items: center; inline-size: 52px; block-size: 52px; border-radius: 50%; background: var(--wash); font-size: 16px; font-weight: 600; }

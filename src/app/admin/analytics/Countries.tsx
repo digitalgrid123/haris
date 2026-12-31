@@ -1,3 +1,4 @@
+import { BackLink } from "@/components/ui/BackLink";
 import Link from "next/link";
 import { DownloadCsv } from "@/components/admin/analytics/DownloadCsv";
 import { WorldMap, type MapCountry } from "@/components/admin/analytics/WorldMap";
@@ -52,7 +53,7 @@ export function Countries({ report, range, href, selected }: { report: CountryRe
         <WorldMap width={world.width} height={world.height} land={land} countries={countries} levels={levels} offset={offset} />
       </section>
       {chosen && <Detail row={chosen} share={share(chosen.visitors)} range={range} href={href} />}
-      {selected !== undefined && !chosen && <section className={view.card}><h2>{countryName(selected)}</h2><Empty>No visitors from here in this period. <Link href={href({ country: undefined })}>Show all countries</Link></Empty></section>}
+      {selected !== undefined && !chosen && <section className={view.card}><h2>{countryName(selected)}</h2><Empty>No visitors from here in this period. </Empty><BackLink href={href({ country: undefined })} scroll={false}>All countries</BackLink></section>}
       <section className={view.card}>
         <div className={view.cardHead}><h2>All countries</h2><DownloadCsv rows={csv} name={`visitors-by-country-${range}.csv`} /></div>
         <div className={view.tableScroll}>
@@ -84,7 +85,7 @@ function Detail({ row, share, range, href }: { row: CountryRow; share: number; r
   const list = (title: string, items: { key: string; value: number }[], format: (key: string) => string) => <div><h3>{title}</h3>{items.length ? <Bars rows={items.slice(0, 5).map((item) => ({ key: item.key, value: item.value }))} format={(key) => format(key)} /> : <Empty>Nothing recorded.</Empty>}</div>;
   return (
     <section className={`${view.card} ${view.countryDetail}`} aria-label={`${name} details`}>
-      <div className={view.cardHead}><h2><Code code={row.country} />{name}</h2><Link href={href({ country: undefined })} scroll={false}>Close ✕</Link></div>
+      <div className={view.cardHead}><h2><Code code={row.country} />{name}</h2><BackLink href={href({ country: undefined })} scroll={false}>All countries</BackLink></div>
       <dl className={view.facts}>
         <div><dt>Visitors</dt><dd>{row.visitors} <small>({share}%)</small></dd></div>
         <div><dt>Views</dt><dd>{row.views}</dd></div>

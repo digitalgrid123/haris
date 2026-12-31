@@ -155,7 +155,6 @@ export function BlogEditor({ slug: savedSlug, initial, revision: initialRevision
         <p className={styles.editorFeedback} data-error={notice.error} role={notice.error ? "alert" : "status"}>{notice.text}</p>
       </div>
       <div className={blog.panel}><h2>Before you publish</h2><p>Suggestions, not requirements.</p><ul className={blog.checks}>{blogChecks(post).map((check) => <li key={check.label} data-ok={check.ok}><span>{check.label}<span className={styles.visuallyHidden}>{check.ok ? " (done)" : " (to do)"}</span></span></li>)}</ul></div>
-      <Link href="/admin/blog" className={styles.backLink}>All posts</Link>
     </aside>
   </div>;
 }

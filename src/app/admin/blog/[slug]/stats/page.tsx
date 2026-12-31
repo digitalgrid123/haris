@@ -1,3 +1,4 @@
+import { BackLink } from "@/components/ui/BackLink";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { TrafficChart } from "@/components/admin/analytics/TrafficChart";
@@ -25,7 +26,7 @@ export default async function PostStatsPage({ params, searchParams }: { params: 
   const share = (value: number) => (report?.measured ? Math.round((value / report.measured) * 100) : 0);
   const bars = (rows: { label: string; views: number }[]) => <Bars max={report?.measured || 1} rows={rows.map((row) => ({ key: row.label, value: row.views, note: `${share(row.views)}% of views` }))} />;
   return <div className={view.root}>
-    <div className={styles.titleRow}><div><p className={styles.eyebrow}><Link href={`/admin/blog?range=${range}`}>← All posts</Link></p><h1 className={blog.statsTitle}>{title}</h1><p className={styles.muted}>/blog/{slug} · {readingMinutes((post.content || post.draft)?.body || "")} min read</p></div><div className={styles.toolbarActions}>{post.published && <a className={styles.secondaryButton} href={`/blog/${slug}`} target="_blank" rel="noopener noreferrer">View post</a>}<Link className={styles.secondaryButton} href={`/admin/blog/${slug}`}>Edit</Link></div></div>
+    <div className={styles.titleRow}><div><BackLink href={`/admin/blog?range=${range}`}>All posts</BackLink><h1 className={blog.statsTitle}>{title}</h1><p className={styles.muted}>/blog/{slug} · {readingMinutes((post.content || post.draft)?.body || "")} min read</p></div><div className={styles.toolbarActions}>{post.published && <a className={styles.secondaryButton} href={`/blog/${slug}`} target="_blank" rel="noopener noreferrer">View post</a>}<Link className={styles.secondaryButton} href={`/admin/blog/${slug}`}>Edit</Link></div></div>
     <div className={blog.bar}><p>Live visitor data, last {ranges[range].label}</p><nav className={view.ranges} aria-label="Date range">{(Object.keys(ranges) as RangeKey[]).map((key) => <Link key={key} href={`?range=${key}`} aria-current={key === range ? "page" : undefined}>{ranges[key].label}</Link>)}</nav></div>
     {!report ? <section className={view.card}><h2>The numbers could not be loaded</h2><Empty>Refresh the page in a minute.</Empty></section> : <>
       <div className={view.kpis}>{([
