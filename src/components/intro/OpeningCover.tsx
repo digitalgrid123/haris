@@ -8,7 +8,7 @@ import { useLayoutEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import styles from "./OpeningCover.module.css";
 
-export function OpeningCover({ title = "HARRIS", year = "2026", loading = false }: { title?: string; year?: string; loading?: boolean }) {
+export function OpeningCover({ title = "HARRIS", year = String(new Date().getFullYear()), loading = false }: { title?: string; year?: string; loading?: boolean }) {
   const coverRef = useRef<HTMLElement>(null);
   const pathname = usePathname();
   const initialPath = useRef(pathname);
@@ -120,7 +120,7 @@ export function OpeningCover({ title = "HARRIS", year = "2026", loading = false 
             <path pathLength={1} d="M3 16.5c112-1 249 .8 408-.5" />
             <path pathLength={1} d="m401 6 11 10-11 10" />
           </svg>
-          <span className={styles.year}>{year}</span>
+          <span className={styles.year} suppressHydrationWarning>{year}</span>
         </div>
       </div>
       {loading ? <span className={styles.scrollCue} role="status">Preparing your visit…</span> : <a

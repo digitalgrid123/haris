@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getHomeContent } from "@/server/services/home-content";
 import type { HomeContent } from "@/config/home-content";
+import { withCurrentYear } from "@/config/year";
 import { FrameMarkers } from "./FrameMarkers";
 import styles from "./Footer.module.css";
 
@@ -12,7 +13,7 @@ export async function Footer({ copyright, content: suppliedContent }: { copyrigh
         <FrameMarkers />
         <div>
           <Link href="/" className={styles.brand}>{content.footerBrand}</Link>
-          <p className={styles.copyright}>{copyright || content.footerText}</p>
+          <p className={styles.copyright}>{withCurrentYear(copyright || content.footerText)}</p>
         </div>
         <div className={styles.socials} aria-label="Social profiles and contact">
           {content.footerX && <a href={content.footerX} target="_blank" rel="noopener noreferrer" aria-label="X profile">
