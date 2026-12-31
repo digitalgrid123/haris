@@ -41,7 +41,7 @@ export type AnalyticsReport = {
 const iso = (value: Date) => value.toISOString();
 const CONTACT_LABEL = /contact|get in touch|hire|email|let'?s talk|message/i;
 
-async function scopeFor(filter: ReportFilter, inRange: MongoFilter<AnalyticsEvent>) {
+export async function scopeFor(filter: ReportFilter, inRange: MongoFilter<AnalyticsEvent>) {
   const events = await eventsCollection();
   const scope: MongoFilter<AnalyticsEvent> = {};
   if (filter.country) scope.country = filter.country;

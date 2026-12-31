@@ -5,11 +5,13 @@ import { getAnalyticsReport, getVisitorDetail, ranges, type AnalyticsReport, typ
 import { Bars, Delta, Empty, flag, countryName, duration, clock, time, sourceName, pageName, projectName, plural, place, ago } from "./blocks";
 import { TrafficChart } from "@/components/admin/analytics/TrafficChart";
 import styles from "../admin.module.css";
+import { getCountryReport, type CountryReport } from "@/server/analytics/country-report";
+import { Countries } from "./Countries";
 import view from "./analytics.module.css";
 
 export const metadata = { title: "Analytics" };
 
-const tabs = { overview: "Overview", pages: "Pages & clicks", audience: "Audience", visitors: "Visitors", crawlers: "Search & AI bots" } as const;
+const tabs = { overview: "Overview", pages: "Pages & clicks", countries: "Countries", audience: "Audience", visitors: "Visitors", crawlers: "Search & AI bots" } as const;
 type Tab = keyof typeof tabs;
 type Params = { range?: string; tab?: string; page?: string; source?: string; country?: string; device?: string; visitor?: string };
 
@@ -42,8 +44,9 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
 
   let report: AnalyticsReport | null = null;
   let visitor: VisitorDetail | null = null;
+  let countries: CountryReport | null = null;
   try {
-    [report, visitor] = await Promise.all([getAnalyticsReport(range, filter), params.visitor ? getVisitorDetail(range, params.visitor) : Promise.resolve(null)]);
+    [report, visitor, countries] = await Promise.all([getAnalyticsReport(range, filter), params.visitor ? getVisitorDetail(range, params.visitor) : Promise.resolve(null), tab === "countries" ? getCountryReport(range, filter) : Promise.resolve(null)]);
   } catch {}
 
   const filterChips = [
@@ -88,6 +91,7 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
         <section className={view.card}><h2>Analytics are unavailable</h2><Empty>The database could not be reached. Refresh the page in a minute.</Empty></section>
       ) : tab === "overview" ? <Overview report={report} range={range} href={href} page={filter.page} />
         : tab === "pages" ? <Pages report={report} href={href} />
+        : tab === "countries" && countries ? <Countries report={countries} range={range} href={href} selected={filter.country} />
         : tab === "audience" ? <Audience report={report} href={href} />
         : tab === "visitors" ? <Visitors report={report} visitor={visitor} requested={params.visitor} href={href} />
         : <Crawlers report={report} />}
@@ -236,7 +240,7 @@ function Audience({ report, href }: { report: AnalyticsReport; href: Href }) {
         {report.sources.length ? <Bars rows={report.sources.map((row) => ({ key: row.key, value: row.visitors }))} hrefFor={(key) => href({ source: key })} format={sourceName} /> : <Empty>No visits yet.</Empty>}
       </section>
       <section className={view.card}>
-        <div className={view.cardHead}><h2>Locations</h2><span>Visitors by country and city</span></div>
+        <div className={view.cardHead}><h2>Locations</h2><Link href={href({ tab: "countries" })}>Map and all countries →</Link></div>
         {report.locations.length ? (
           <Bars
             rows={report.locations.map((row) => ({ key: row.country, value: row.visitors, note: row.cities.map((city) => city.city).join(" · ") || undefined }))}
