@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { person } from "@/config/site";
+import { currentYear } from "@/config/year";
 import { getHomeContent } from "@/server/services/home-content";
 import { profileLinks } from "@/server/seo/structured-data";
 import styles from "./blog.module.css";
@@ -21,7 +22,7 @@ export async function BlogShell({ children, progress = false }: { children: Reac
       </header>
       {children}
       <footer className={styles.footer}>
-        <p>© {new Date().getFullYear()} {person.fullName}</p>
+        <p>© {currentYear()} {person.fullName}</p>
         <nav aria-label="Footer"><Link href="/">Portfolio</Link><Link href="/about">About</Link><Link href="/#contact">Contact</Link>{links.map((link) => <a key={link} href={link} target="_blank" rel="me noopener noreferrer">{label(link)}</a>)}</nav>
       </footer>
     </div>

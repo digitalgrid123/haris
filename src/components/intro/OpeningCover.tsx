@@ -6,9 +6,10 @@ import { useGSAP } from "@gsap/react";
 import { MaskIcon } from "@/components/ui/MaskIcon";
 import { useLayoutEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
+import { currentYear } from "@/config/year";
 import styles from "./OpeningCover.module.css";
 
-export function OpeningCover({ title = "HARRIS", year = String(new Date().getFullYear()), loading = false }: { title?: string; year?: string; loading?: boolean }) {
+export function OpeningCover({ title = "HARRIS", year = String(currentYear()), loading = false }: { title?: string; year?: string; loading?: boolean }) {
   const coverRef = useRef<HTMLElement>(null);
   const pathname = usePathname();
   const initialPath = useRef(pathname);
