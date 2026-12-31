@@ -13,6 +13,7 @@ import {
   readAdminBody,
   sameOrigin,
 } from "@/server/auth/request";
+import { logLoginFailure } from "@/server/auth/login-log";
 import { withinLimit } from "@/server/security/rate-limit";
 import { clientIp } from "@/server/security/agents";
 
@@ -21,8 +22,10 @@ export const runtime = "nodejs";
 export async function POST(request: NextRequest) {
   if (!sameOrigin(request))
     return adminResponse("Invalid request origin.", 403);
-  if (!adminConfigured())
+  if (!adminConfigured()) {
+    await logLoginFailure("not configured");
     return adminResponse("Admin access has not been configured.", 503);
+  }
   const input = await readAdminBody(request);
   if (
     !input ||
@@ -41,11 +44,11 @@ export async function POST(request: NextRequest) {
       input.password,
       process.env.ADMIN_PASSWORD_HASH!,
     );
-    if (
-      !equalText(input.username.trim(), process.env.ADMIN_USERNAME!.trim()) ||
-      !passwordMatches
-    )
+    const usernameMatches = equalText(input.username.trim(), process.env.ADMIN_USERNAME!.trim());
+    if (!usernameMatches || !passwordMatches) {
+      await logLoginFailure(usernameMatches ? "password" : passwordMatches ? "username" : "username and password", input.password !== input.password.trim());
       return adminResponse("Incorrect username or password.", 401);
+    }
     const token = await createAdminSession();
     (await cookies()).set(adminCookie, token, sessionCookieOptions());
     return adminResponse("Signed in.", 200);
