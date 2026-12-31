@@ -18,6 +18,7 @@ export function AdminNavigation({ id, onNavigate }: { id?: string; onNavigate?: 
     { href: "/admin/pages/photos", label: "Photos", icon: "photos" },
     { href: "/admin/pages/work", label: "Work", icon: "work" },
     { href: "/admin/pages/projects", label: "Projects", icon: "projects" },
+    { href: "/admin/blog", label: "Blog", icon: "blog" },
     { href: "/admin/monitoring", label: "Monitoring", icon: "monitoring" },
   ];
   return <nav id={id} className={styles.sideNavigation} aria-label="Admin sections">{links.map(link=><Link key={link.href} href={link.href} title={link.label} aria-label={link.label} aria-current={(link.href==='/admin'?pathname==='/admin':pathname.startsWith(link.href))?'page':undefined} onClick={onNavigate}><AdminIcon name={link.icon}/><span>{link.label}</span></Link>)}</nav>;

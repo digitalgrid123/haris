@@ -68,6 +68,26 @@ export function Tracker() {
     send([{ type: "pageview", pv: view.current.pv, path: pathname, entry, title: document.title, referrer: entry ? document.referrer : "", search: entry ? location.search : "", lang: navigator.language, screen: window.innerWidth }]);
   }, [pathname]);
 
+  // Blog post cards ([data-post]) count as shown once per page view, after a full second at least half on screen.
+  useEffect(() => {
+    const cards = document.querySelectorAll<HTMLElement>("[data-post]");
+    if (!cards.length || pathname?.startsWith("/admin")) return;
+    const timers = new Map<Element, ReturnType<typeof setTimeout>>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        clearTimeout(timers.get(target));
+        if (!isIntersecting) continue;
+        timers.set(target, setTimeout(() => {
+          if (document.visibilityState !== "visible") return;
+          observer.unobserve(target);
+          send([{ type: "impression", pv: view.current.pv, path: view.current.path, href: (target as HTMLElement).dataset.post }]);
+        }, 1000));
+      }
+    }, { threshold: 0.5 });
+    cards.forEach((card) => observer.observe(card));
+    return () => { observer.disconnect(); timers.forEach((timer) => clearTimeout(timer)); };
+  }, [pathname]);
+
   useEffect(() => {
     let frame = 0;
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(() => { frame = 0; view.current.scroll = Math.max(view.current.scroll, scrollDepth()); }); };

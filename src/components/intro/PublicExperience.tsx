@@ -7,11 +7,12 @@ import { OpeningCover } from "./OpeningCover";
 
 export function PublicExperience({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const admin = pathname.startsWith("/admin");
+  // The blog has no opening cover: an article must be readable at once, also without JavaScript.
+  const plain = pathname.startsWith("/admin") || pathname === "/blog" || pathname.startsWith("/blog/");
   const [cover, setCover] = useState<{ title?: string; year?: string } | null>(null);
 
   useEffect(() => {
-    if (admin) return;
+    if (plain) return;
     const controller = new AbortController();
     fetch("/api/site/bootstrap", { signal: controller.signal })
       .then(response => {
@@ -21,8 +22,8 @@ export function PublicExperience({ children }: { children: ReactNode }) {
       .then(setCover)
       .catch(() => { if (!controller.signal.aborted) setCover({}); });
     return () => controller.abort();
-  }, [admin]);
+  }, [plain]);
 
-  if (admin) return children;
+  if (plain) return children;
   return <><OpeningCover title={cover?.title} year={cover?.year} loading={!cover} /><div hidden={!cover}><Suspense fallback={null}>{children}<MotionReady /></Suspense></div></>;
 }

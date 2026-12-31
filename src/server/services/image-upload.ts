@@ -11,3 +11,19 @@ export async function prepareImage(bytes: Uint8Array) {
   if (result.data.byteLength > 2 * 1024 * 1024) throw new Error("The optimized image is too large. Choose a smaller image.");
   return { data: result.data, width: result.info.width, height: result.info.height };
 }
+
+/** Recognises the audio and video formats browsers can play, from the first bytes of the file. */
+export function sniffMedia(bytes: Uint8Array): { contentType: string; extension: "mp3" | "m4a" | "wav" | "ogg" | "mp4" | "webm" } | null {
+  if (bytes.byteLength < 12 || bytes.byteLength > maxImageBytes) return null;
+  const ascii = (from: number, to: number) => String.fromCharCode(...bytes.subarray(from, to));
+  if (ascii(0, 3) === "ID3" || (bytes[0] === 0xff && (bytes[1] & 0xe6) === 0xe2)) return { contentType: "audio/mpeg", extension: "mp3" };
+  if (ascii(0, 4) === "RIFF" && ascii(8, 12) === "WAVE") return { contentType: "audio/wav", extension: "wav" };
+  if (ascii(0, 4) === "OggS") return { contentType: "audio/ogg", extension: "ogg" };
+  if (bytes[0] === 0x1a && bytes[1] === 0x45 && bytes[2] === 0xdf && bytes[3] === 0xa3) return { contentType: "video/webm", extension: "webm" };
+  if (ascii(4, 8) === "ftyp") {
+    const brand = ascii(8, 12);
+    if (/^M4A/.test(brand)) return { contentType: "audio/mp4", extension: "m4a" };
+    if (/^(isom|iso[2-9]|mp4|avc1|M4V|dash|MSNV)/.test(brand)) return { contentType: "video/mp4", extension: "mp4" };
+  }
+  return null;
+}

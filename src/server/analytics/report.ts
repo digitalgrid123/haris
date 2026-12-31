@@ -252,7 +252,7 @@ export async function getVisitorDetail(range: RangeKey, vid: string): Promise<Vi
 }
 
 /** Adds empty buckets so quiet days show as zero instead of disappearing from the chart. */
-function fillSeries(rows: { bucket: string; visitors: number; pageviews: number }[], since: Date, hourly: boolean) {
+export function fillSeries(rows: { bucket: string; visitors: number; pageviews: number }[], since: Date, hourly: boolean) {
   const step = hourly ? 3600000 : 86400000;
   const key = (date: Date) => {
     const parts = new Intl.DateTimeFormat("en-CA", { timeZone: TIME_ZONE, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hourCycle: "h23" }).formatToParts(date);

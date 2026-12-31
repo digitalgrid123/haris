@@ -143,3 +143,23 @@ Authentication uses a single owner account, bcrypt password hashing (existing sc
 Login attempts are limited to eight per username per 15-minute UTC window and 50 globally per window. This can temporarily prevent login after repeated failures. No IP addresses are stored. No MFA or password recovery email is provided; use the local reset command. Protect your hosting account and env files, and use a dedicated identity provider if you later need multiple admins.
 
 Authentication unit tests: `node --experimental-strip-types --test tests/admin-auth.test.mjs tests/contact.test.mjs`.
+
+## Blog
+
+The blog lives at `/blog`. Posts link to the portfolio, but no portfolio page links to the blog; readers and crawlers reach it through search, the sitemap, RSS (`/blog/rss.xml`), `llms.txt` and shared links. Blog pages skip the opening cover, so the article is in the HTML and readable without JavaScript.
+
+Write posts in **Admin → Blog** and manage gallery photos in **Admin → Photos**. Both are stored in MongoDB; the artwork of the first five posts is in `public/images/blog/`, so keep that folder. The drawings are animated SVGs: they stay still for visitors who prefer reduced motion, and a button on the cover pauses them. A cover can also be an ordinary uploaded image.
+
+**Admin → Blog** shows impressions, clicks, views, visitors, reading time and scroll depth for every post, and **Stats** opens the full report for one post. The numbers come from the site's own `analytics_events` collection: production visits only, without bots, localhost or signed-in admin visits. An impression is a post card at least half on screen for one second. Impressions in Google results are only available in Search Console.
+
+Posts are Markdown. Raw HTML is shown as text, never run. Extras:
+
+| Feature | Markdown |
+| --- | --- |
+| Code window with highlighted lines | ` ```tsx title="app/page.tsx" {2,5-7} ` |
+| Several files in one window | add `tab` to each of the consecutive code blocks |
+| Image, MP3 or video | `![Caption](/media/<id>.mp3)`; the editor's upload button writes this for you |
+| YouTube | `![Title](https://www.youtube.com/watch?v=ID)` |
+| Note, tip or warning box | `> [!NOTE]`, `> [!TIP]`, `> [!WARNING]` |
+
+Uploads are limited to 4 MB per file and 40 audio or video files, stored in MongoDB. Host longer media elsewhere. Each post has its own metadata, social card and BlogPosting, breadcrumb and FAQ structured data. Tests: `node --experimental-strip-types --test tests/blog.test.mjs`.

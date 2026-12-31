@@ -4,6 +4,7 @@
   --wash: light-dark(#eef1ff, #1d263b);
   --row-hover: color-mix(in srgb, var(--accent) 6%, var(--surface));
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 18px;
   min-inline-size: 0;
 }
@@ -71,7 +72,7 @@
 /* ---- cards ---- */
 .columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .wide { grid-column: 1 / -1; }
-.card { display: grid; align-content: start; gap: 16px; min-inline-size: 0; padding: 22px 24px; border: 1px solid var(--border); border-radius: 20px; background: var(--surface); }
+.card { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 16px; min-inline-size: 0; padding: 22px 24px; border: 1px solid var(--border); border-radius: 20px; background: var(--surface); }
 .cardHead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
 .cardHead h2, .card > h2 { font-size: 17px; font-weight: 600; letter-spacing: -0.02em; }
 .cardHead span { color: var(--secondary); font-size: 12px; }
@@ -179,7 +180,7 @@ a.barRow:hover { background: var(--row-hover); }
 .kindRow b { color: var(--foreground); font-size: 20px; font-weight: 600; }
 
 /* ---- chart ---- */
-.chartFigure { display: grid; gap: 10px; margin: 0; }
+.chartFigure { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-inline-size: 0; margin: 0; }
 .chartFrame { position: relative; inline-size: 100%; }
 .chartFrame svg { display: block; overflow: visible; }
 .gridLine { stroke: color-mix(in srgb, var(--border) 70%, transparent); stroke-width: 1; }

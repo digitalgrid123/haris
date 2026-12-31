@@ -5,6 +5,8 @@ import { services, servicePath } from "@/config/services";
 import { getContentDates, getPageContent } from "@/server/services/page-content";
 import { getPublishedProjects } from "@/server/services/projects";
 import { getHomeContent } from "@/server/services/home-content";
+import { getBlogPosts } from "@/server/services/blog";
+import { blogPath } from "@/config/blog";
 
 export const dynamic = "force-dynamic";
 
@@ -16,10 +18,11 @@ const latest = (...values: (string | undefined)[]) => values.filter((value): val
 // the main pages instead of failing, because a broken sitemap makes search engines stop crawling it.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (!site.isConfigured) return [];
-  const [dates, home, projects, ...pages] = await Promise.all([
+  const [dates, home, projects, posts, ...pages] = await Promise.all([
     getContentDates().catch((): Record<string, string> => ({})),
     getHomeContent().catch(() => null),
     getPublishedProjects(true),
+    getBlogPosts().catch(() => []),
     ...pageKeys.map((key) => getPageContent(key).catch(() => null)),
   ]);
   const entries: MetadataRoute.Sitemap = [];
@@ -30,5 +33,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     if (!project.seo.index) continue;
     entries.push({ url: `${site.url}${projectPath(project)}`, lastModified: latest(dates["page:projects"]), images: project.images.map((image) => absolute(image.src)).slice(0, 6) });
   }
+  const listed = posts.filter((post) => post.index);
+  if (posts.length) entries.push({ url: `${site.url}/blog`, lastModified: latest(...posts.map((post) => post.modifiedAt)) });
+  for (const post of listed) entries.push({ url: `${site.url}${blogPath(post.slug)}`, lastModified: post.modifiedAt, images: post.cover ? [absolute(post.cover)] : undefined });
   return entries;
 }

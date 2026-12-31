@@ -5,6 +5,8 @@ import { services, servicePath } from "@/config/services";
 import { getHomeContent } from "@/server/services/home-content";
 import { getPageContent } from "@/server/services/page-content";
 import { getPublishedProjects } from "@/server/services/projects";
+import { getBlogPost, getBlogPosts } from "@/server/services/blog";
+import { blogPath } from "@/config/blog";
 import { profileLinks } from "./structured-data";
 
 // llms.txt (https://llmstxt.org): a plain Markdown summary that AI assistants such as ChatGPT, Perplexity
@@ -13,11 +15,12 @@ const line = (text: string) => text.replace(/\s+/g, " ").trim();
 const url = (path: string) => `${site.url}${path}`;
 
 export async function buildLlmsText(full: boolean) {
-  const [home, projects, about, resume] = await Promise.all([
+  const [home, projects, about, resume, articles] = await Promise.all([
     getHomeContent(),
     getPublishedProjects(true),
     getPageContent("about").catch(() => null),
     getPageContent("resume").catch(() => null),
+    getBlogPosts().catch(() => []),
   ]);
   const out: string[] = [];
   out.push(`# ${person.fullName}`, "");
@@ -67,7 +70,18 @@ export async function buildLlmsText(full: boolean) {
   }
   out.push("");
 
+  const posts = articles.filter((post) => post.index);
+  if (posts.length) {
+    out.push("## Articles", "");
+    for (const post of posts) out.push(`- [${post.title}](${url(blogPath(post.slug))}): ${line(post.description)}`);
+    out.push("");
+  }
+
   if (full) {
+    for (const { slug } of posts.slice(0, 20)) {
+      const post = await getBlogPost(slug).catch(() => null);
+      if (post) out.push(`## Article: ${post.title}`, "", `URL: ${url(blogPath(slug))}`, `Published: ${post.publishedAt.slice(0, 10)}`, "", ...(post.answer ? [post.answer, ""] : []), post.body, "");
+    }
     out.push("## Case studies", "");
     for (const project of projects) {
       out.push(`### ${project.name}`, "");

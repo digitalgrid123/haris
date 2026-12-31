@@ -5,7 +5,8 @@ import { site } from "@/config/site";
 import { clientIp } from "@/server/security/agents";
 import { privateKey } from "@/server/security/rate-limit";
 
-export type EventType = "pageview" | "click" | "engage";
+/** "impression": a blog post card was on screen for a second. `path` is where, `href` is the post. */
+export type EventType = "pageview" | "click" | "engage" | "impression";
 export type ClickKind = "outbound" | "contact" | "internal" | "download" | "button";
 
 export type AnalyticsEvent = {
@@ -45,6 +46,8 @@ export async function eventsCollection() {
     collection.createIndex({ ts: 1 }, { expireAfterSeconds: RETENTION_DAYS * 86400 }),
     collection.createIndex({ type: 1, ts: -1 }),
     collection.createIndex({ vid: 1, ts: 1 }),
+    collection.createIndex({ path: 1, ts: -1 }),
+    collection.createIndex({ href: 1, ts: -1 }, { partialFilterExpression: { href: { $exists: true } } }),
   ]).catch((error: unknown) => { indexes = undefined; throw error; });
   await indexes;
   return collection;
@@ -89,7 +92,7 @@ export function buildEvent(raw: unknown, request: NextRequest, base: Pick<Analyt
   if (!raw || typeof raw !== "object") return null;
   const input = raw as Record<string, unknown>;
   const type = input.type;
-  if (type !== "pageview" && type !== "click" && type !== "engage") return null;
+  if (type !== "pageview" && type !== "click" && type !== "engage" && type !== "impression") return null;
   const pv = clean(input.pv, 32);
   const path = cleanPath(input.path);
   if (!/^[a-z0-9]{8,32}$/i.test(pv) || !path) return null;
@@ -112,6 +115,10 @@ export function buildEvent(raw: unknown, request: NextRequest, base: Pick<Analyt
       event.medium = clean(params.get("utm_medium"), 60) || undefined;
       event.campaign = clean(params.get("utm_campaign"), 80) || undefined;
     }
+  } else if (type === "impression") {
+    const post = cleanPath(input.href);
+    if (!/^\/blog\/[a-z0-9-]{1,80}$/.test(post)) return null;
+    event.href = post;
   } else if (type === "click") {
     const kind = input.kind;
     if (kind !== "outbound" && kind !== "contact" && kind !== "internal" && kind !== "download" && kind !== "button") return null;

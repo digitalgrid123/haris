@@ -1097,3 +1097,5 @@
 .editorField .indexSettings .checkboxCard > input { padding: 0; min-block-size: 22px; max-block-size: 22px; min-inline-size: 22px; max-inline-size: 22px; inline-size: 22px; block-size: 22px; flex: 0 0 22px; box-sizing: border-box; }
 .editorField .indexSettings .checkboxCard > span { display: grid; gap: 4px; }
 .editorField .indexSettings .checkboxCard strong { color: var(--foreground); }
+
+.empty a.primaryButton { font-size: 13px; text-decoration: none; }

@@ -174,3 +174,24 @@ export async function renderProfileCard(card: ProfileCard) {
     </div>,
   );
 }
+
+export async function renderArticleCard({ title, eyebrow, cover }: { title: string; eyebrow: string; cover?: string }) {
+  const picture = await loadImage(cover, 960, 1260, false, "center");
+  const text = clip(title, 110);
+  return toJpeg(
+    <div style={{ display: "flex", width: "100%", height: "100%", background: colors.background, fontFamily: "Inter" }}>
+      <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", width: picture ? 740 : 1200, height: "100%", padding: "56px 56px 52px 64px" }}>
+        <Wordmark />
+        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+          <div style={{ display: "flex", fontSize: 24, fontWeight: 700, color: colors.accent }}>{clip(eyebrow, 40)}</div>
+          <div style={{ display: "flex", fontFamily: "Funnel Display", fontWeight: 700, fontSize: text.length > 70 ? 50 : 62, lineHeight: 1.08, letterSpacing: -2, color: colors.ink }}>{text}</div>
+        </div>
+        <Footer path="/blog" />
+      </div>
+      {picture && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={picture} alt="" width={460} height={630} style={{ width: 460, height: 630, objectFit: "cover" }} />
+      )}
+    </div>,
+  );
+}
