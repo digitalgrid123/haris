@@ -30,3 +30,9 @@
      so loading never visibly swaps between two different arrangements. */
   .galleryStage:not([data-failed="true"]) > .gallery { visibility: hidden; }
 }
+
+/* One to three photos: shown whole and centred, without the moving wall. */
+.galleryStage[data-few="true"] { block-size: auto; min-block-size: 0; }
+.galleryStage[data-few="true"] > .gallery { position: static; display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; overflow: visible; border-radius: 0; visibility: visible; }
+.galleryStage[data-few="true"] .photo { flex: 0 1 480px; border-radius: 20px; }
+.galleryStage[data-few="true"] .photo img { block-size: 100%; }

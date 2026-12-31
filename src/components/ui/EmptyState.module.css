@@ -1,0 +1,23 @@
+.empty { display: grid; grid-template-columns: minmax(200px, .8fr) minmax(0, 1.2fr); align-items: center; gap: clamp(24px, 5vw, 64px); inline-size: 100%; padding: clamp(32px, 6vw, 72px) clamp(24px, 5vw, 64px); border: 1px solid var(--border); border-radius: 24px; background: linear-gradient(120deg, var(--background), var(--surface) 65%); }
+.artwork { display: grid; justify-items: center; gap: 36px; }
+.artwork > div { display: grid; place-items: center; inline-size: 156px; block-size: 156px; border: 1px solid var(--border); border-radius: 42px; background: var(--surface); color: var(--accent); box-shadow: 14px 14px 0 -1px var(--background), 14px 14px 0 0 var(--border); transform: rotate(-6deg); transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
+.empty:hover .artwork > div { transform: rotate(0); }
+.artwork > span { font-size: 14px; color: var(--secondary); }
+.copy { display: grid; justify-items: start; gap: 18px; }
+.badge { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; color: var(--secondary); }
+.badge i { inline-size: 7px; block-size: 7px; border-radius: 50%; background: var(--navigation-indicator); }
+.copy :is(h1, h2, h3) { max-inline-size: 16ch; font-family: var(--font-funnel-display), sans-serif; font-size: clamp(32px, 4vw, 48px); font-weight: 600; line-height: 1.1; letter-spacing: -.045em; }
+.copy :is(h1, h2, h3) > span { color: var(--navigation-indicator); }
+.copy > p:not(.badge) { max-inline-size: 46ch; font-size: 17px; line-height: 1.65; color: var(--secondary); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-block-start: 8px; }
+.actions a { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-block-size: 48px; padding: 12px 24px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); font-size: 15px; font-weight: 500; transition: background .2s, border-color .2s; }
+.actions a:hover { background: var(--background); border-color: #aebcf2; }
+.actions a:first-child { border-color: transparent; background: var(--navigation-foreground); color: var(--surface); }
+.actions a:first-child:hover { background: var(--accent); }
+@media (max-width: 700px) {
+  .empty { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-block: 40px; }
+  .artwork { gap: 28px; }
+  .artwork > div { inline-size: 116px; block-size: 116px; border-radius: 32px; }
+  .copy { justify-items: center; text-align: center; }
+  .actions { justify-content: center; }
+}

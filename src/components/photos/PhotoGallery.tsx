@@ -3,8 +3,7 @@
 import { Arrow } from "@/components/ui/Arrow";
 
 import Image from "next/image";
-import Link from "next/link";
-import emptyStyles from "@/components/work/SelectedWork.module.css";
+import { EmptyState } from "@/components/ui/EmptyState";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { PortfolioPhoto } from "@/config/photos";
 import { WebGLGallery } from "./WebGLGallery";
@@ -16,7 +15,9 @@ export function PhotoGallery({ photos }: { photos: PortfolioPhoto[] }) {
   const [eligible, setEligible] = useState(false);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
-  const showInteractive = eligible;
+  // The moving wall repeats its photos to fill the screen, so it needs a few different ones.
+  const few = photos.length < 4;
+  const showInteractive = eligible && !few;
 
   useEffect(() => {
     const query = matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)");
@@ -38,22 +39,14 @@ export function PhotoGallery({ photos }: { photos: PortfolioPhoto[] }) {
   }
 
   const visible = Math.min(selected, Math.max(0, photos.length - 1));
-  if (!photos.length) return <section className={emptyStyles.empty} aria-labelledby="gallery-empty-title">
-    <div className={emptyStyles.emptyArtwork} aria-hidden="true"><div><svg width="56" height="56" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><rect x="7" y="7" width="34" height="34" rx="6" /><circle cx="17" cy="17" r="3" /><path d="m7 33 10-10 9 9 6-6 9 9" /></svg></div><span>Little moments. Soon shared.</span></div>
-    <div className={emptyStyles.emptyCopy}>
-      <span className={emptyStyles.emptyBadge}><i aria-hidden="true" /> A collection in the making</span>
-      <h2 id="gallery-empty-title">New moments are on the way<span>.</span></h2>
-      <p>This space will hold moments, places, and little things worth noticing. No photos have been published yet.</p>
-      <div className={emptyStyles.emptyActions}><Link href="/#contact">Let’s talk <Arrow direction="up-right" /></Link><Link href="/about">A little about me <Arrow /></Link></div>
-    </div>
-  </section>;
+  if (!photos.length) return <EmptyState icon="photos" note="Little moments. Soon shared." badge="A collection in the making" title="New moments are on the way" primary={{ href: "/#contact", label: "Let’s talk" }} secondary={{ href: "/about", label: "A little about me" }}>This space will hold moments, places, and little things worth noticing. No photos have been published yet.</EmptyState>;
 
   return (
     <>
-      <div className={styles.galleryStage} data-ready={showInteractive && ready} data-failed={failed}>
+      <div className={styles.galleryStage} data-ready={showInteractive && ready} data-failed={failed} data-few={few}>
       {showInteractive && <WebGLGallery photos={photos} onOpen={open} onReady={reportReady} />}
       <div className={styles.gallery} hidden={showInteractive && ready}>
-        {photos.map((photo, index) => <button type="button" key={photo.src} className={styles.photo} onClick={() => open(index)} aria-label={`Open photo: ${photo.alt}`}><Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes="(max-width: 640px) 45vw, (max-width: 992px) 30vw, 20vw" /></button>)}
+        {photos.map((photo, index) => <button type="button" key={photo.src} className={styles.photo} onClick={() => open(index)} aria-label={`Open photo: ${photo.alt}`}><Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} style={few ? { aspectRatio: `${photo.width} / ${photo.height}` } : undefined} sizes={few ? "(max-width: 640px) 90vw, 480px" : "(max-width: 640px) 45vw, (max-width: 992px) 30vw, 20vw"} /></button>)}
       </div>
       </div>
       <dialog className={styles.dialog} ref={dialog} aria-label="Photo preview" onClick={(event) => { if (event.target === event.currentTarget) dialog.current?.close(); }} onKeyDown={(event) => { if (event.key === "ArrowLeft") move(-1); if (event.key === "ArrowRight") move(1); if (event.key === "Escape") dialog.current?.close(); }}>
@@ -61,9 +54,9 @@ export function PhotoGallery({ photos }: { photos: PortfolioPhoto[] }) {
           <button type="button" className={styles.close} aria-label="Close photo preview" onClick={() => dialog.current?.close()}>×</button>
           <Image src={photos[visible].src} alt={photos[visible].alt} width={photos[visible].width} height={photos[visible].height} className={styles.fullImage} sizes="90vw" />
           <div className={styles.controls}>
-            <button type="button" aria-label="Previous photo" onClick={() => move(-1)}><Arrow direction="left" /></button>
-            <p>{photos[visible].alt}<span>{visible + 1} / {photos.length}</span></p>
-            <button type="button" aria-label="Next photo" onClick={() => move(1)}><Arrow /></button>
+            {photos.length > 1 && <button type="button" aria-label="Previous photo" onClick={() => move(-1)}><Arrow direction="left" /></button>}
+            <p>{photos[visible].alt}{photos.length > 1 && <span>{visible + 1} / {photos.length}</span>}</p>
+            {photos.length > 1 && <button type="button" aria-label="Next photo" onClick={() => move(1)}><Arrow /></button>}
           </div>
         </div>
       </dialog>

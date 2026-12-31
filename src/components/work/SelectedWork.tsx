@@ -2,6 +2,7 @@ import Image from "next/image";
 
 import { MotionText } from "@/components/motion/MotionText";
 import { Arrow } from "@/components/ui/Arrow";
+import { EmptyState } from "@/components/ui/EmptyState";
 import styles from "./SelectedWork.module.css";
 import Link from "next/link";
 import { FrameMarkers } from "@/components/layout/FrameMarkers";
@@ -25,10 +26,7 @@ export async function SelectedWork({ limit = 2, content, projects: suppliedProje
     <section id="work" aria-labelledby="work-title" className={styles.section}>
       <FrameMarkers />
       <div className={styles.heading} data-motion="heading"><p>{copy.workEyebrow}</p><h2 id="work-title"><MotionText text={copy.workTitle} /></h2><span>{copy.workDescription}</span></div>
-      {projects.length === 0 && <div className={styles.empty}>
-        <div className={styles.emptyArtwork} aria-hidden="true"><div><svg width="56" height="56" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><path d="M7 15V11a4 4 0 0 1 4-4h10l6 7h10a4 4 0 0 1 4 4v19a4 4 0 0 1-4 4H11a4 4 0 0 1-4-4V15Z" /><path d="M7 16h18M24 23v10m-5-5h10" /></svg></div><span>Thoughtfully made. Soon shared.</span></div>
-        <div className={styles.emptyCopy}><span className={styles.emptyBadge}><i /> A collection in the making</span><h3>New work is on the way<span>.</span></h3><p>This space will hold the things I build and the stories behind them. In the meantime, let’s talk about what you have in mind.</p><div className={styles.emptyActions}><Link href="/#contact">Let’s talk <Arrow direction="up-right" /></Link><Link href="/about">A little about me <Arrow /></Link></div></div>
-      </div>}
+      {projects.length === 0 && <EmptyState heading="h3" icon="work" note="Thoughtfully made. Soon shared." badge="A collection in the making" title="New work is on the way" primary={{ href: "/#contact", label: "Let’s talk" }} secondary={{ href: "/about", label: "A little about me" }}>This space will hold the things I build and the stories behind them. In the meantime, let’s talk about what you have in mind.</EmptyState>}
       {(() => { const list = <div className={styles.projects}>
         {projects.map((project, index) => (
           <article className={styles.card} key={project.id} data-motion="project" data-group={project.group ? workGroupSlug(project.group) : "other"}>
