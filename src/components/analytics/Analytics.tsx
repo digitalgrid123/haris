@@ -1,6 +1,7 @@
 "use client";
 
 import Script from "next/script";
+import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
@@ -51,12 +52,12 @@ export function Analytics() {
   }, [isAdmin]);
 
   if (isAdmin) return null;
-  if (!measurementId) return <><Tracker /><SpeedInsights /></>;
+  if (!measurementId) return <><Tracker /><VercelAnalytics /><SpeedInsights /></>;
 
   return (
     <>
       <Tracker />
-      <SpeedInsights />
+      <VercelAnalytics /><SpeedInsights />
       <Script src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`} strategy="afterInteractive" />
       <Script id="ga-init" strategy="afterInteractive">
         {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config',${JSON.stringify(measurementId)});`}
